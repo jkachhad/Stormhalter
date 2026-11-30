@@ -57,10 +57,14 @@ public class KeshmaHistory : PublishedBook
 | `Kesmai` | 3 | Adventurers' accounts of the bosses, `Books/Kesmai/Bosses` |
 | `Kesmai` | 4 | The field notes on monsters, `Books/Kesmai/FieldNotes` |
 | `Kesmai` | 5 | Poems about the town and its dungeon, `Books/Kesmai/Poems` |
-| `Oakvael` | 6 | `Books/Oakvael` |
-| `Leng` | 7 | `Books/Leng` |
-| `Axe Glacier` | 8 | `Books/AxeGlacier` |
-| `Underkingdom` | 9 | `Books/Underkingdom` |
+| `Oakvael` | 6 | The scrolls that lead there, the files directly in `Books/Oakvael` |
+| `Oakvael` | 7 | Zod the Mighty's histories, `Books/Oakvael/History` |
+| `Oakvael` | 8 | Adventurers' accounts of the bosses, `Books/Oakvael/Bosses` |
+| `Oakvael` | 9 | The field notes on monsters, `Books/Oakvael/FieldNotes` |
+| `Oakvael` | 10 | Poems, `Books/Oakvael/Poems` |
+| `Leng` | 11 | The scrolls that lead there, the files directly in `Books/Leng` |
+| `Axe Glacier` | 16 | The scrolls that lead there, the files directly in `Books/AxeGlacier` |
+| `Underkingdom` | 21 | The scrolls that lead there, the files directly in `Books/Underkingdom` |
 
 The groups follow the order players reach the lands, starting with Kesmai, where they begin.
 
