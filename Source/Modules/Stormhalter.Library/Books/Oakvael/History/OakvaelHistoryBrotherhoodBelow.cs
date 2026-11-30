@@ -14,7 +14,7 @@ public class OakvaelHistoryBrotherhoodBelow : PublishedBook
 		new Page(
 			new ParagraphPageElement("Deeper still lies an underground lake, and in it lives a serpent that ate everything else in the lake. When the brothers dug their homes around its shore, the serpent and a sea nymph who shared the water drove them out. The floor around the serpent's lair still shuffles visitors about without asking."),
 			new CompositePageElement(new BodyPageElement(103), new BodyPageElement(216)),
-			new ParagraphPageElement("So the brothers built their temple further down, where trolls keep it now. We need to go deeper, they said, and they did, which was the Brotherhood's answer to most things.")
+			new ParagraphPageElement("So the brothers built their temple further down, where trolls keep it now. Digging deeper was the Brotherhood's answer to most things.")
 		),
 		new Page(
 			new ParagraphPageElement("Deepest of all, they raised an altar for summoning and filled the halls around it with liches, wraiths, wights, spectres, ghouls, banshees and stalkers. Those halls are the Temple of the Undead now."),

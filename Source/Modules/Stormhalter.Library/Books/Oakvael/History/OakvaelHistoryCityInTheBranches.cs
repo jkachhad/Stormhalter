@@ -9,7 +9,7 @@ public class OakvaelHistoryCityInTheBranches : PublishedBook
 		new Page(
 			new ParagraphPageElement("My little sister AseLaind wrote to me from a land of oaks so tall that the clouds go around them. I followed her through the portal beneath Kesmai, past a dragon I would rather not discuss, and found Oakvael."),
 			new CompositePageElement(new TerrainPageElement(99), new TerrainPageElement(266), new TerrainPageElement(98)),
-			new ParagraphPageElement("Long ago the Brotherhood of Yasnac turned its foul creations loose here, and they overran the land. The people of Oakvael did not stay to argue. They climbed, built a town high in the branches of the greatest oaks, and decided that the floor was lava.")
+			new ParagraphPageElement("Long ago the Brotherhood of Yasnac turned its foul creations loose here, and they overran the land. The people of Oakvael did not stay to argue. They climbed, built a town high in the branches of the greatest oaks, and seldom came down again.")
 		),
 		new Page(
 			new ParagraphPageElement("Living in a tree has one drawback, and it is a long way down. After enough townsfolk met the ground suddenly, they made boots for walking on air and founded the AirWalkers Society. Its members still welcome newcomers, and still fall out of the oak now and then."),

@@ -14,7 +14,7 @@ public class OakvaelHistoryPitAndGrove : PublishedBook
 		new Page(
 			new ParagraphPageElement("Below the Serpent's Sea lies the last grove. Its keepers believe every tree and beast in it may be the last of its kind, and they defend it against everyone, including the people trying to save it. They are not good at telling the difference."),
 			new CompositePageElement(new BodyPageElement(15), new BodyPageElement(3)),
-			new ParagraphPageElement("Something rots at its heart. Necrotrophs creep through the deep grove, the dryads there have turned tainted, and the Corrupter of the Grove grows fat on all of it. It is not easy being green down there.")
+			new ParagraphPageElement("Something rots at its heart. Necrotrophs creep through the deep grove, the dryads there have turned tainted, and the Corrupter of the Grove grows fat on all of it. Every season the rot reaches a little further.")
 		),
 		new Page(
 			new ParagraphPageElement("Somewhere in the grove lies the Wounded Grove Heart, and palliative elementals wait in the grove for someone to lead them to it. I led one there. It dissolved into a puff of healing energy and flowed into the heart, which is more thanks than I usually get."),
