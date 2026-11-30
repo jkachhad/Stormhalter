@@ -63,6 +63,10 @@ public class KeshmaHistory : PublishedBook
 | `Oakvael` | 9 | The field notes on monsters, `Books/Oakvael/FieldNotes` |
 | `Oakvael` | 10 | Poems, `Books/Oakvael/Poems` |
 | `Leng` | 11 | The scrolls that lead there, the files directly in `Books/Leng` |
+| `Leng` | 12 | Zod the Mighty's histories, `Books/Leng/History` |
+| `Leng` | 13 | Adventurers' accounts of the bosses, `Books/Leng/Bosses` |
+| `Leng` | 14 | The field notes on monsters, `Books/Leng/FieldNotes` |
+| `Leng` | 15 | Poems, `Books/Leng/Poems` |
 | `Axe Glacier` | 16 | The scrolls that lead there, the files directly in `Books/AxeGlacier` |
 | `Underkingdom` | 21 | The scrolls that lead there, the files directly in `Books/Underkingdom` |
 
