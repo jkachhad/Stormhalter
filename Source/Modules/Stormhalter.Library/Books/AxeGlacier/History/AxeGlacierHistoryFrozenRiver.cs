@@ -12,7 +12,7 @@ public class AxeGlacierHistoryFrozenRiver : PublishedBook
 		),
 		new Page(
 			new CompositePageElement(new BodyPageElement(82)),
-			new ParagraphPageElement("A town grew at the foot of the frozen falls, and its people learned to walk on ice, mostly by falling on it. Here you climb up for treasure instead of down, by rope and stair, and the higher you go the worse it gets. Climb every mountain, they say. They never met the yeti."),
+			new ParagraphPageElement("A town grew at the foot of the frozen falls, and its people learned to walk on ice, mostly by falling on it. Here you climb up for treasure instead of down, by rope and stair, and the higher you go the worse it gets. At the very top lives the yeti, and he does not like visitors."),
 			new ParagraphPageElement("On the lower glacier stands a castle with flying buttresses, built, the story goes, by the demon lord Asmodeus. When he was banished from the realm, Poraph, Father of Giants, moved in, and his descendants hold it still.")
 		),
 		new Page(

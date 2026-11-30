@@ -16,7 +16,7 @@ public class AxeGlacierHistoryBrotherhood : PublishedBook
 			new ParagraphPageElement("Then thaumaturges came from Mu and wiped the brotherhood out. The last brothers fled through the portal in their temple and broke it behind them. A few of their people hid deep in the woods, and their heirs still hold the old town, now called Chaos Town. A water elemental lives there too, so I don't recommend drinking from the fountain.")
 		),
 		new Page(
-			new ParagraphPageElement("With the brothers gone, the law came back and tried to tame every town on the mountain. Lockpick Town disagreed. Legend says the last sheriff there was tied to a tree and burned. The thieves fought the law, and for once the law did not win."),
+			new ParagraphPageElement("With the brothers gone, the law came back and tried to tame every town on the mountain. Lockpick Town disagreed. Legend says the last sheriff there was tied to a tree and burned. The thieves drove the law out of town, and it never came back."),
 			new ParagraphPageElement("Chaos Town's people still fight for the old order, wizards and thaumaturges among them, so go up there ready for fireballs, ice storms, stuns and death spells. My last book is about the smiths, and the dragon.")
 		))
 	{

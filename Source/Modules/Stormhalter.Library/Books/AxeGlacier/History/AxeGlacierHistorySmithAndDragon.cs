@@ -16,7 +16,7 @@ public class AxeGlacierHistorySmithAndDragon : PublishedBook
 			new ParagraphPageElement("He carried her hoard down the mountain and has kept to his forge in town ever since, alone, behind a door that opens only at night. The other smith, the one with a daughter, came later and works high on the upper glacier.")
 		),
 		new Page(
-			new ParagraphPageElement("He also learned her curse: she always comes back. It is Groundhog Day for dragon slayers up here. Since then a drake, the ice dragon and a yeti have taken the caves where the river began, one above the other. Old adventurers called them the Trio, and most of those adventurers never got old."),
+			new ParagraphPageElement("He also learned her curse: she always comes back. Every slayer since has learned the same lesson. Since then a drake, the ice dragon and a yeti have taken the caves where the river began, one above the other. Old adventurers called them the Trio, and most of those adventurers never got old."),
 			new ParagraphPageElement("Bring the smith iron ore and yttril, and hold a moonstone ring at his door at night, and he will forge you a silver greataxe. Nothing else you can swing will hurt the ice dragon.")
 		))
 	{
