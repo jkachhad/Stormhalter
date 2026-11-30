@@ -12,7 +12,7 @@ public class DragonOfDroon : PublishedBook
 		),
 		new Page(
 			new CompositePageElement(new BodyPageElement(92)),
-			new ParagraphPageElement("After days of dark ceremony the chanting rose, and the dragon came, roaring and fighting the spell. The strain was too much for the weakest brother of the circle. His heart burst, and without the whole circle the last incantation could not be spoken. They were going to need a bigger circle."),
+			new ParagraphPageElement("After days of dark ceremony the chanting rose, and the dragon came, roaring and fighting the spell. The strain was too much for the weakest brother of the circle. His heart burst, and without the whole circle the last incantation could not be spoken."),
 			new ParagraphPageElement("The dragon broke free. One sweep of its claw crushed the Lord Emperor, and it flung the others across the temple.")
 		),
 		new Page(

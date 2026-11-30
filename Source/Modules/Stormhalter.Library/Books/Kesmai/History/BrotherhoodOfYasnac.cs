@@ -12,7 +12,7 @@ public class BrotherhoodOfYasnac : PublishedBook
 		),
 		new Page(
 			new CompositePageElement(new ItemPageElement(308)),
-			new ParagraphPageElement("Kesmai belonged to pirates then. The brothers bought their welcome with spells and charms for raiding ships, and the pirates, who had never been offered magic before, decided it was a pirate's life for them."),
+			new ParagraphPageElement("Kesmai belonged to pirates then. The brothers bought their welcome with spells and charms for raiding ships, and the pirates, who had never been offered magic before, took the brothers in gladly."),
 			new ParagraphPageElement("The brothers kept a fishing village on the surface for show and dug beneath it. The chambers became catacombs, and the catacombs went deeper every year, because the brothers liked the dark a little more every year.")
 		),
 		new Page(
