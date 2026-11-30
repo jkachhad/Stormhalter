@@ -17,7 +17,7 @@ public class UnderkingdomHistoryGuests : PublishedBook
 		),
 		new Page(
 			new ParagraphPageElement("So he sealed their halls off, all but a narrow dungeon he could hold, and set sentries to watch it. He meant to keep the brothers penned in, and perhaps borrow their magic when he needed it. Nobody borrows from the Yasnaki and gets it back."),
-			new ParagraphPageElement("He has since learned that \"be our guest\" is a dangerous thing to say to a band of wizards. The Yasnaki are there still, and they have split in two, as my last book tells."),
+			new ParagraphPageElement("He has since learned that a band of wizards makes a dangerous guest. The Yasnaki are there still, and they have split in two, as my last book tells."),
 			new ParagraphPageElement("Beyond the Troll King's palace, his sentries and the brotherhood's magic will both be glad to see you, and neither will be friendly.")
 		))
 	{

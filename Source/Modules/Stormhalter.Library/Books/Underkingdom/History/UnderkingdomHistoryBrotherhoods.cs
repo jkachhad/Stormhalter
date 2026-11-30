@@ -12,7 +12,7 @@ public class UnderkingdomHistoryBrotherhoods : PublishedBook
 		),
 		new Page(
 			new CompositePageElement(new BodyPageElement(206), new BodyPageElement(90)),
-			new ParagraphPageElement("The Overlord led the older order the other way. A body, he told them, only gets in the way of power, so let the bodies hit the floor. They did. Their sorcerers rose as banshees, liches and ghouls, their warriors as skeletons, and their Swordmaster still walks beside the river of blood they left behind.")
+			new ParagraphPageElement("The Overlord led the older order the other way. A body, he told them, only gets in the way of power, and they gave theirs up. Their sorcerers rose as banshees, liches and ghouls, their warriors as skeletons, and their Swordmaster still walks beside the river of blood they left behind.")
 		),
 		new Page(
 			new ParagraphPageElement("Some of the High Council fumbled the words and woke as mummies, wrapped tight and witless. The Overlord set them to guard the crypt above his lair. The rest of the council he locked in cells along a dark corridor, in case they plotted against him, and he laid traps in the floor between."),

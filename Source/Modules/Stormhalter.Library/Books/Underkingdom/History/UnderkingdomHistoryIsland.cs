@@ -12,7 +12,7 @@ public class UnderkingdomHistoryIsland : PublishedBook
 		),
 		new Page(
 			new CompositePageElement(new BodyPageElement(119), new BodyPageElement(117)),
-			new ParagraphPageElement("Their trouble is the Troll King, who rules the trolls, orcs and hobgoblins of the deep halls and has decided that this kingdom isn't big enough for the both of them. Once his army climbed as far as the caverns just below the town before the kobolds threw it back. His sentries still watch those caverns, waiting for another try."),
+			new ParagraphPageElement("Their trouble is the Troll King, who rules the trolls, orcs and hobgoblins of the deep halls and wants the kobolds' town as well. Once his army climbed as far as the caverns just below the town before the kobolds threw it back. His sentries still watch those caverns, waiting for another try."),
 			new ParagraphPageElement("He trains new troops in two jungles he keeps underground. I have fought in both, and the goblins there have the best fists in the Underkingdom. One of them still owes me a tooth.")
 		),
 		new Page(
