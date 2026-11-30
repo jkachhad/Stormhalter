@@ -12,7 +12,7 @@ public class LengHistoryBrotherhood : PublishedBook
 		),
 		new Page(
 			new CompositePageElement(new FloorPageElement(18), new BodyPageElement(38)),
-			new ParagraphPageElement("The Inner Circle of Leng had taken hold of the government itself, and the brothers did their business in the open. Anyone who objected received an offer they couldn't refuse, and soon afterwards developed a habit of disappearing."),
+			new ParagraphPageElement("The Inner Circle of Leng had taken hold of the government itself, and the brothers did their business in the open. Anyone who objected received a visit from the Inner Circle, and soon afterwards developed a habit of disappearing."),
 			new ParagraphPageElement("To this day, people here will tell you, quietly, that the drake and the dragon high in the cliffs both look a little overweight. They let you draw your own conclusions.")
 		),
 		new Page(

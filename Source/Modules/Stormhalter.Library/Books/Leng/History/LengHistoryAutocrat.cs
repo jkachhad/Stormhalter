@@ -12,7 +12,7 @@ public class LengHistoryAutocrat : PublishedBook
 		),
 		new Page(
 			new CompositePageElement(new BodyPageElement(80)),
-			new ParagraphPageElement("Then one night Vlad vanished and was never seen again. Vlad has left the building, the people said, much relieved. They were wrong about the building. It is said he only moved upstairs, to the top of the dark tower in the old city above town, and rules his council from there still."),
+			new ParagraphPageElement("Then one night Vlad vanished and was never seen again, and the people were much relieved. They were relieved too soon. It is said he only moved upstairs, to the top of the dark tower in the old city above town, and rules his council from there still."),
 			new ParagraphPageElement("I have stood at the foot of that tower. I did not go up.")
 		),
 		new Page(

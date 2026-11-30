@@ -12,7 +12,7 @@ public class LengHistoryKosh : PublishedBook
 		),
 		new Page(
 			new CompositePageElement(new BodyPageElement(94)),
-			new ParagraphPageElement("The brothers had planned for everything except success. Kosh ate the first of them before the chanting stopped, and the rest before they reached the door. None escaped. One of them, it is said, cried, \"It's alive!\" That was true of Kosh, and soon of nobody else in the room."),
+			new ParagraphPageElement("The brothers had planned for everything except success. Kosh ate the first of them before the chanting stopped, and the rest before they reached the door. None escaped, and no one in Leng has drawn that circle since."),
 			new ParagraphPageElement("Then he flew out over the plains and terrorized the country until he found a cave high in the cliffs that suited him. He lives there still.")
 		),
 		new Page(
