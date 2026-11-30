@@ -12,7 +12,7 @@ public class KesmaiRediscovered : PublishedBook
 		),
 		new Page(
 			new ParagraphPageElement("I was among the first to go down into the dungeon. I came back with treasure, a great many bruises and the brotherhood's scrolls, which is how you know any of this. Word of the treasure spread, and adventurers have been arriving ever since."),
-			new ParagraphPageElement("My little sister AseLaind came later, to map the portals the Ancients left behind. Her letters come from lands of forest, ice and fire. She boldly goes where no one has gone before, and she never writes often enough.")
+			new ParagraphPageElement("My little sister AseLaind came later, to map the portals the Ancients left behind. Her letters come from lands of forest, ice and fire. She travels farther than anyone I know, and she never writes often enough.")
 		),
 		new Page(
 			new ParagraphPageElement("Many have followed us down, and many did not come back. Their swords are said to lie in Daisy's hoard, which grows with every hero who tries to empty it."),
