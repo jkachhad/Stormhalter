@@ -68,6 +68,10 @@ public class KeshmaHistory : PublishedBook
 | `Leng` | 14 | The field notes on monsters, `Books/Leng/FieldNotes` |
 | `Leng` | 15 | Poems, `Books/Leng/Poems` |
 | `Axe Glacier` | 16 | The scrolls that lead there, the files directly in `Books/AxeGlacier` |
+| `Axe Glacier` | 17 | Zod the Mighty's histories, `Books/AxeGlacier/History` |
+| `Axe Glacier` | 18 | Adventurers' accounts of the bosses, `Books/AxeGlacier/Bosses` |
+| `Axe Glacier` | 19 | The field notes on monsters, `Books/AxeGlacier/FieldNotes` |
+| `Axe Glacier` | 20 | Poems, `Books/AxeGlacier/Poems` |
 | `Underkingdom` | 21 | The scrolls that lead there, the files directly in `Books/Underkingdom` |
 
 The groups follow the order players reach the lands, starting with Kesmai, where they begin.
