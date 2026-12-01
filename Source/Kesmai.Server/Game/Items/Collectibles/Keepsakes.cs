@@ -69,6 +69,16 @@ public abstract class KeepsakeDefinition
 	/// </summary>
 	public string Thanks { get; protected set; }
 
+	/// <summary>
+	/// Gets what the owner gives a player who returns the keepsake: it makes a new item for each return, from the owner.
+	/// Leave it <c>null</c> to give thanks alone.
+	/// </summary>
+	/// <remarks>
+	/// A segment can give one of its treasures with <c>hoard="true"</c>, whatever that treasure's chance to drop:
+	/// <c>Reward = owner => Cache.globalAttributePotions.Construct(owner, null, false);</c>
+	/// </remarks>
+	public Func<MobileEntity, ItemEntity> Reward { get; protected set; }
+
 	protected KeepsakeDefinition(string id)
 	{
 		Id = id;

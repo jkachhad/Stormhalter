@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Humanizer;
 using Kesmai.Server.Engines.Collections;
 using Kesmai.Server.Engines.Interactions;
 using Kesmai.Server.Game;
@@ -9,7 +10,8 @@ namespace Kesmai.Server.Items;
 /// <summary>
 /// "Return Lost Coin Pouch" in the menu of a keepsake's owner, while the player carries the keepsake and their account
 /// hasn't returned it. The owner takes the item back, the keepsake is added to the player's Keepsakes collection, and
-/// the owner says the keepsake's <see cref="KeepsakeDefinition.Thanks"/>.
+/// the owner says the keepsake's <see cref="KeepsakeDefinition.Thanks"/> and gives its
+/// <see cref="KeepsakeDefinition.Reward"/>, if it has one.
 /// </summary>
 public sealed class ReturnKeepsakeInteraction : InteractionEntry
 {
@@ -71,8 +73,34 @@ public sealed class ReturnKeepsakeInteraction : InteractionEntry
 		}
 
 		/* Adding it uses the item up, so the owner has it back. */
-		if (item.AddTo(source) is CollectionAddResult.Added && !String.IsNullOrEmpty(Keepsake.Thanks))
+		if (item.AddTo(source) is not CollectionAddResult.Added)
+			return;
+
+		if (!String.IsNullOrEmpty(Keepsake.Thanks))
 			owner.SayTo(source, Keepsake.Thanks);
+
+		var reward = (Keepsake.Reward is not null) ? Keepsake.Reward(owner) : null;
+
+		if (reward is null || reward.Deleted)
+			return;
+
+		var giver = String.IsNullOrEmpty(Keepsake.Owner) ? owner.Name : Keepsake.Owner;
+		var hands = source.Hands;
+		var slot = (hands is not null) ? hands.CheckHold(reward) : null;
+
+		/* Into a free hand, such as the one that held the keepsake, or at the player's feet. DropToContainer sets it
+		 * there itself when the player can't carry it. */
+		if (slot.HasValue && reward.DropToContainer(hands, slot.Value))
+		{
+			source.SendServerMessage($"{giver} gives you {reward.Name.WithArticle()}.");
+		}
+		else
+		{
+			if (reward.Segment is null)
+				reward.Move(source.Location, true, source.Segment);
+
+			source.SendServerMessage($"{giver} sets {reward.Name.WithArticle()} at your feet.");
+		}
 	}
 }
 
