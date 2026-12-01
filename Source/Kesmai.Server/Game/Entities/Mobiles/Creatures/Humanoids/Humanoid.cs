@@ -109,6 +109,11 @@ public partial class Humanoid : CreatureEntity
 public class GossipInteraction : InteractionEntry
 {
 	private Action<Humanoid, PlayerEntity> _action;
+
+	/// <summary>
+	/// Gossip only tells the player something, so a vendor gossips away from its counter too.
+	/// </summary>
+	public override bool RequiresCounter => false;
 	
 	public GossipInteraction(string subject, Action<Humanoid, PlayerEntity> action) : base(new LocalizationEntry(6500013, subject), range: 2)
 	{
