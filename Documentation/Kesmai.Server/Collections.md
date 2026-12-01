@@ -49,7 +49,7 @@ Players add a book to their library by reading it: they hold the book and double
 
 ## Adding a keepsake
 
-A keepsake is something one of a land's people lost, such as the banker's coin pouch. Players find it on the creature that took it, and add it to their Keepsakes by using it in hand. The window lists keepsakes under their land, and shows a blank slot for each one a player hasn't found yet.
+A keepsake is something one of a land's people lost, such as the banker's coin pouch. Players find it on the creature that took it and return it to its owner, which adds it to their Keepsakes. The window lists keepsakes under their land, and shows a blank slot for each one a player hasn't returned yet.
 
 A keepsake is a class that derives from `KeepsakeDefinition`, in this repository or in a segment. Give it a fixed id that starts with the repository that adds it and its land:
 
@@ -66,6 +66,13 @@ public class LostCoinPouch : KeepsakeDefinition
 		Quality = ItemQuality.Uncommon;
 		Group = "Kesmai";
 		Order = 1;
+
+		Hints =
+		[
+			"The town's gold is safe in the vault. My own was in a pouch on my belt, until a kobold took a fancy to it.",
+			"A kobold has my coin pouch. If you go down among the kobolds, look for one that seems richer than the rest."
+		];
+		Thanks = "My pouch! Thank you. From now on it stays in the vault, where no kobold can reach it.";
 	}
 }
 ```
@@ -80,6 +87,8 @@ public class LostCoinPouch : KeepsakeDefinition
 | `Quality` | Colors the title. `Common` unless you set it. |
 | `Group` | The land the keepsake is listed under. |
 | `Order` | The land's place in the list. Keepsakes of one land share it, and are listed by id. Kesmai's use 1. Lands are listed in the order players reach them, so give a new land the next number. |
+| `Hints` | What is said when a player asks about it, one at random: where it went and what took it. The owner says them, and so does anyone else who gossips about it (below). |
+| `Thanks` | What the owner says when a player returns it. |
 
 Players get a keepsake as a `Keepsake` item made with its id, for example from a treasure table in a segment's `Treasures.xml`:
 
@@ -91,7 +100,43 @@ Players get a keepsake as a `Keepsake` item made with its id, for example from a
 </treasure>
 ```
 
-The item shows the keepsake's sprite and name, so one item covers every keepsake. Using it adds the keepsake and uses the item up. Staff can create one with `add Keepsake og.kesmai-coin-pouch`.
+The item shows the keepsake's sprite and name, so one item covers every keepsake. Staff can create one with `add Keepsake og.kesmai-coin-pouch`.
+
+### The owner
+
+Give the owner the keepsake in its spawn script, for example in a spawner's `OnAfterSpawn`:
+
+```csharp
+if (spawn is Humanoid banker)
+	banker.Keepsakes = [new LostCoinPouch()];
+```
+
+What the owner offers depends on the player. A keepsake is returned once per account.
+
+| The player... | The owner's menu shows |
+| --- | --- |
+| hasn't returned it and doesn't carry it | **Gossip: Lost Coin Pouch**, which says one of its `Hints` |
+| hasn't returned it and carries it (in hand, worn, on the belt or in the backpack) | **Return Lost Coin Pouch**. The owner takes the item back, the keepsake is added to the player's Keepsakes, and the owner says its `Thanks`. |
+| has returned it | neither |
+
+Both work from up to two steps away, at a vendor's counter or not. The gossip waits out the usual pause between gossips; the return doesn't. Using the item in hand only says whose it is: "The Lost Coin Pouch belongs to Kesmai's banker. Return it to them."
+
+Other people can gossip about someone else's keepsake, with the same rules, by adding it to their `Gossips`:
+
+```csharp
+kobold.Gossips = [KeepsakeGossipInteraction.For(new LostSignetRing())];
+```
+
+An owner that isn't a humanoid, such as a creature class in a segment, adds the return entry from its own `GetInteractions`:
+
+```csharp
+public override void GetInteractions(PlayerEntity source, List<InteractionEntry> entries)
+{
+	ReturnKeepsakeInteraction.AddReturns(source, [new LostSignetRing()], entries);
+
+	base.GetInteractions(source, entries);
+}
+```
 
 > **Never change or reuse a keepsake's id.** Players' collections are saved by it.
 
