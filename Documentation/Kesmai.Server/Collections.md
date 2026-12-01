@@ -89,6 +89,7 @@ public class LostCoinPouch : KeepsakeDefinition
 | `Order` | The land's place in the list. Keepsakes of one land share it, and are listed by id. Kesmai's use 1. Lands are listed in the order players reach them, so give a new land the next number. |
 | `Hints` | What is said when a player asks about it, one at random: where it went and what took it. The owner says them, and so does anyone else who gossips about it (below). |
 | `Thanks` | What the owner says when a player returns it. |
+| `Reward` | What the owner gives a player who returns it, if anything (below). |
 
 Players get a keepsake as a `Keepsake` item made with its id, for example from a treasure table in a segment's `Treasures.xml`:
 
@@ -116,10 +117,16 @@ What the owner offers depends on the player. A keepsake is returned once per acc
 | The player... | The owner's menu shows |
 | --- | --- |
 | hasn't returned it and doesn't carry it | **Gossip: Lost Coin Pouch**, which says one of its `Hints` |
-| hasn't returned it and carries it (in hand, worn, on the belt or in the backpack) | **Return Lost Coin Pouch**. The owner takes the item back, the keepsake is added to the player's Keepsakes, and the owner says its `Thanks`. |
+| hasn't returned it and carries it (in hand, worn, on the belt or in the backpack) | **Return Lost Coin Pouch**. The owner takes the item back, the keepsake is added to the player's Keepsakes, and the owner says its `Thanks` and gives its `Reward`. |
 | has returned it | neither |
 
 Both work from up to two steps away, at a vendor's counter or not. The gossip waits out the usual pause between gossips; the return doesn't. Using the item in hand only says whose it is: "The Lost Coin Pouch belongs to Kesmai's banker. Return it to them."
+
+`Reward` makes a new item for each return, from the owner. The item goes into a free hand, or at the player's feet when both hands are full, and the player is told "Kesmai's banker gives you a bottle." A segment's keepsake can give one of the segment's treasures with `hoard="true"`, whatever its chance to drop. Here the owner gives one of the attribute potions from `globalAttributePotions` in `Treasures.xml`:
+
+```csharp
+Reward = owner => Cache.globalAttributePotions.Construct(owner, null, false);
+```
 
 Other people can gossip about someone else's keepsake, with the same rules, by adding it to their `Gossips`:
 
