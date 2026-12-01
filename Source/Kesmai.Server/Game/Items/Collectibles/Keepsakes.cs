@@ -1,5 +1,7 @@
 using System;
+using System.Linq;
 using Kesmai.Server.Engines.Collections;
+using Kesmai.Server.Game;
 
 namespace Kesmai.Server.Items;
 
@@ -10,7 +12,8 @@ namespace Kesmai.Server.Items;
 /// <remarks>
 /// Every keepsake class with a parameterless constructor is an entry, in any repository or segment and any namespace,
 /// as the library's publications are. A keepsake sets its title, owner, icon, item name, quality and land in its
-/// constructor. Players add it with the <see cref="Keepsake"/> item.
+/// constructor. Players find it as a <see cref="Keepsake"/> item and add it by returning it to its owner
+/// (<see cref="Humanoid.Keepsakes"/>).
 /// </remarks>
 public abstract class KeepsakeDefinition
 {
@@ -54,9 +57,50 @@ public abstract class KeepsakeDefinition
 	/// </summary>
 	public int Order { get; protected set; }
 
+	/// <summary>
+	/// Gets what is said, one at random, when a player asks about the keepsake: where it went and what took it. Its owner
+	/// offers "Gossip: Lost Coin Pouch" with them until the player brings the keepsake back, and so does anyone else
+	/// given its <see cref="KeepsakeGossipInteraction"/>.
+	/// </summary>
+	public string[] Hints { get; protected set; }
+
+	/// <summary>
+	/// Gets what the owner says when a player returns the keepsake.
+	/// </summary>
+	public string Thanks { get; protected set; }
+
+	/// <summary>
+	/// Gets what the owner gives a player who returns the keepsake: it makes a new item for each return, from the owner.
+	/// Leave it <c>null</c> to give thanks alone.
+	/// </summary>
+	/// <remarks>
+	/// A segment can give one of its treasures with <c>hoard="true"</c>, whatever that treasure's chance to drop:
+	/// <c>Reward = owner => Cache.globalAttributePotions.Construct(owner, null, false);</c>
+	/// </remarks>
+	public Func<MobileEntity, ItemEntity> Reward { get; protected set; }
+
 	protected KeepsakeDefinition(string id)
 	{
 		Id = id;
+	}
+
+	/// <summary>
+	/// Determines whether <paramref name="player"/>'s account has returned this keepsake, so it's in their Keepsakes
+	/// collection.
+	/// </summary>
+	public bool IsReturnedBy(PlayerEntity player)
+	{
+		return CollectionRegistry.TryGetCollection(KeepsakeCollection.CollectionId, out var keepsakes)
+			&& keepsakes.Contains(player, Id);
+	}
+
+	/// <summary>
+	/// Finds the item for this keepsake that <paramref name="player"/> carries: in hand, worn, on the belt or in the
+	/// backpack. Returns <c>null</c> if they carry none.
+	/// </summary>
+	public Keepsake FindCarriedBy(PlayerEntity player)
+	{
+		return player.GetItems().OfType<Keepsake>().FirstOrDefault(item => !item.Deleted && item.EntryId == Id);
 	}
 }
 

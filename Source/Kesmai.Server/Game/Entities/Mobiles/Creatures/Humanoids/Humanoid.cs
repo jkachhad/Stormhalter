@@ -33,6 +33,17 @@ public partial class Humanoid : CreatureEntity
 	/// share the same gossip interaction, they should reference the same instance rather than creating new one.
 	/// </remarks>
 	public List<GossipInteraction> Gossips { get; set; }
+
+	/// <summary>
+	/// Gets or sets the keepsakes this humanoid lost, such as the banker's coin pouch.
+	/// </summary>
+	/// <remarks>
+	/// For each one, a player who hasn't returned it sees "Gossip: Lost Coin Pouch" (one of its
+	/// <see cref="KeepsakeDefinition.Hints"/>) while they don't carry it, and "Return Lost Coin Pouch" while they do.
+	/// Returning it adds it to their Keepsakes collection, and after that neither shows. Set it in a spawn script, for
+	/// example <c>banker.Keepsakes = [new LostCoinPouch()];</c>.
+	/// </remarks>
+	public List<KeepsakeDefinition> Keepsakes { get; set; }
 	
 	public Humanoid()
 	{
@@ -66,11 +77,36 @@ public partial class Humanoid : CreatureEntity
 	/// <inheritdoc/>
 	public override void GetInteractions(PlayerEntity source, List<InteractionEntry> entries)
 	{
-		if (Gossips != null && CanGossip(source))
+		var count = entries.Count;
+
+		if (Keepsakes != null)
+			ReturnKeepsakeInteraction.AddReturns(source, Keepsakes, entries);
+
+		if (CanGossip(source))
 		{
-			entries.AddRange(Gossips);
-			entries.Add(InteractionSeparator.Instance);
+			if (Keepsakes != null)
+			{
+				foreach (var keepsake in Keepsakes)
+				{
+					var gossip = KeepsakeGossipInteraction.For(keepsake);
+
+					if (gossip.IsShownTo(source))
+						entries.Add(gossip);
+				}
+			}
+
+			if (Gossips != null)
+			{
+				foreach (var gossip in Gossips)
+				{
+					if (gossip.IsShownTo(source))
+						entries.Add(gossip);
+				}
+			}
 		}
+
+		if (entries.Count > count)
+			entries.Add(InteractionSeparator.Instance);
 		
 		base.GetInteractions(source, entries);
 	}
@@ -124,4 +160,10 @@ public class GossipInteraction : InteractionEntry
 		if (humanoid.HandleGossip(yapper) && _action != null)
 			_action(humanoid, yapper);
 	}
+
+	/// <summary>
+	/// Determines whether <paramref name="player"/> sees this gossip in the humanoid's menu. Every player does, unless
+	/// a subclass says otherwise, such as <see cref="KeepsakeGossipInteraction"/> once a keepsake is returned.
+	/// </summary>
+	public virtual bool IsShownTo(PlayerEntity player) => true;
 }
