@@ -17,13 +17,11 @@ This guide shows how to write a book or a scroll, what you can put on its pages,
 | | Scroll | Book |
 | --- | --- | --- |
 | Class | `PublishedScroll` | `PublishedBook` |
-| Pages | One, as long as you need: the player scrolls down it | Several, shown two at a time, side by side |
+| Pages | One, as long as you need: the player scrolls down it | As many as you need, shown two at a time, side by side; arrows in the bottom corners turn the pages |
 | Text | Black on parchment, with the title across the top | Light with a dark outline, on the open book |
 | Item | `Scroll` | `Book` |
 
 Most of the library is scrolls: short stories of about 100 words, with pictures between the paragraphs. Zod the Mighty's histories and the adventurers' accounts of bosses are books.
-
-> **A book shows only its first two pages.** The book window can't turn the page yet, so players never see a third page. Keep a book to two pages until it can.
 
 ## Writing a Scroll
 
@@ -90,7 +88,7 @@ public class LighthouseOfKesmai : PublishedBook
 }
 ```
 
-A book's page holds two or three paragraphs. The library's books keep each page to about 80 to 110 words.
+A book can have any number of pages. Players turn them two at a time with the arrows in the bottom corners, and the book opens again where they left off. A book's page holds two or three paragraphs; the library's books keep each page to about 80 to 110 words.
 
 ## What Every Book and Scroll Sets
 
