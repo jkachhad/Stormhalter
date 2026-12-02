@@ -119,7 +119,7 @@ Set `Title`, `Author` and `ItemId` on every book. The server warns at startup ab
 | `TerrainPageElement(terrainId)` | Any other terrain, such as a tree, a wall or a fountain, 100×100. |
 | `ImagePageElement("path", width, height, centered)` | A picture from the game's interface, such as `UI/Textures/Books/Image-Round-Dragon`. Pass `null` for the width and height to use the picture's own size, and `true` to center it. No book uses this yet, so check it in the game. |
 
-Put pictures in a `CompositePageElement`, even a single one, as the library does: the row centers them and keeps them apart from the text.
+Put pictures in a `CompositePageElement`, even a single one, as the library does: the row centers them and keeps them apart from the text. In a book, the pictures in a row are drawn at twice the sizes above, or smaller when the row would then be wider than the page: three terrain tiles share the page's width.
 
 `FloorPageElement` and `TerrainPageElement` draw the same way. Use the one that says what the tile is.
 

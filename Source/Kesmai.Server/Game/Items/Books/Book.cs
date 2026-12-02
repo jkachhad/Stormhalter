@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Kesmai.Server.Accounting;
 using Kesmai.Server.Engines.Commands;
 using Kesmai.Server.Engines.Gumps;
@@ -182,6 +183,9 @@ public class Book : ItemEntity
 
 public class BookGump : Gump
 {
+	/* The rows of pictures already drawn larger. A book's pages are built once and shared by every reader. */
+	private static readonly ConditionalWeakTable<GumpControl, string> _scaledRows = new();
+
 	private readonly PlayerEntity _player;
 	private readonly Publication _publication;
 	private readonly PublicationRecord _record;
@@ -271,6 +275,26 @@ public class BookGump : Gump
 
 			foreach (var control in shown.Children)
 			{
+				/* Pictures in a row are drawn at twice their size too, or smaller when the row would be wider than a
+				 * page. */
+				if (control is StackPanel row)
+				{
+					var pictures = row.Children.Where(picture => picture is ItemSprite or BodySprite or TerrainImage).ToList();
+
+					if (pictures.Count > 0 && _scaledRows.TryAdd(row, String.Empty))
+					{
+						var scale = Math.Min(2.0, 500.0 / pictures.Sum(picture => picture.Width));
+
+						foreach (var picture in pictures)
+						{
+							picture.Width = (int)(picture.Width * scale);
+							picture.Height = (int)(picture.Height * scale);
+						}
+					}
+
+					continue;
+				}
+
 				if (control is not TextBlock text)
 					continue;
 
