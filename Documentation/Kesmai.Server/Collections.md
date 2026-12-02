@@ -10,7 +10,7 @@ A collection is a class. Put it in this repository under `Source/Kesmai.Server`,
 
 ## Choosing how a collection behaves
 
-Every collection makes three choices:
+Every collection makes three choices, and a secret one can make a fourth:
 
 | Setting | Options | What it means for players |
 | --- | --- | --- |
@@ -18,7 +18,8 @@ Every collection makes three choices:
 | | `Player` | Each character has their own collection. |
 | `Visibility` | `Public` | Players see every entry, including the ones they haven't found. |
 | | `Hidden` | Missing entries show as blank "???" slots, so players know how many are left but not what they are. |
-| | `Secret` | Missing entries aren't shown at all, and there's no total. A secret collection only appears once the player finds its first entry. |
+| | `Secret` | Missing entries aren't shown at all, and there's no total. A secret collection only appears once the player finds its first entry, unless it's `AlwaysListed`. |
+| `AlwaysListed` | `true`, or `false` (the default) | For a secret collection: its tab shows from the start, before the player has found anything, still with no total. The library sets it, so players know where the books they read go. |
 | `View` | a view name | How the client draws the collection. Leave it out to get the standard view: a searchable list, with the selected entry's details beside it. The library has its own view, `Library`. A view the client doesn't know also gets the standard view, so a segment's collection always uses it. |
 
 Each entry can be collected once. Players can't remove entries.
