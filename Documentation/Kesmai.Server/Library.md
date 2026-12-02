@@ -18,7 +18,7 @@ This guide shows how to write a book or a scroll, what you can put on its pages,
 | --- | --- | --- |
 | Class | `PublishedScroll` | `PublishedBook` |
 | Pages | One, as long as you need: the player scrolls down it | As many as you need, shown two at a time, side by side; arrows in the bottom corners turn the pages |
-| Text | Black on parchment, with the title across the top | Light with a dark outline, on the open book |
+| Text | Black on parchment, with the title across the top | Black on the open book, nearly twice a scroll's size |
 | Item | `Scroll` | `Book` |
 
 Most of the library is scrolls: short stories of about 100 words, with pictures between the paragraphs. Zod the Mighty's histories and the adventurers' accounts of bosses are books.
@@ -88,7 +88,7 @@ public class LighthouseOfKesmai : PublishedBook
 }
 ```
 
-A book can have any number of pages. Players turn them two at a time with the arrows in the bottom corners, and the book opens again where they left off. A book's page holds two or three paragraphs; the library's books keep each page to about 80 to 110 words.
+A book can have any number of pages. Players turn them two at a time with the arrows in the bottom corners, and the book opens again where they left off. A book's page holds two or three paragraphs; the library's books keep each page to about 80 to 110 words. The longest page in the library, the introduction's 147 words, just fits, so split anything longer across two pages.
 
 ## What Every Book and Scroll Sets
 
@@ -119,7 +119,7 @@ Set `Title`, `Author` and `ItemId` on every book. The server warns at startup ab
 | `TerrainPageElement(terrainId)` | Any other terrain, such as a tree, a wall or a fountain, 100×100. |
 | `ImagePageElement("path", width, height, centered)` | A picture from the game's interface, such as `UI/Textures/Books/Image-Round-Dragon`. Pass `null` for the width and height to use the picture's own size, and `true` to center it. No book uses this yet, so check it in the game. |
 
-Put pictures in a `CompositePageElement`, even a single one, as the library does: the row centers them and keeps them apart from the text.
+Put pictures in a `CompositePageElement`, even a single one, as the library does: the row centers them and keeps them apart from the text. In a book, the pictures in a row are drawn at twice the sizes above, or smaller when the row would then be wider than the page: three terrain tiles share the page's width.
 
 `FloorPageElement` and `TerrainPageElement` draw the same way. Use the one that says what the tile is.
 
@@ -171,7 +171,7 @@ new CompositePage(() =>
 }),
 ```
 
-It needs `using System.Collections.Generic;`, `using System.Drawing;`, `using Kesmai.Server.Engines.Gumps;` and `using Image = Kesmai.Server.Engines.Gumps.Image;`. The page is built once, when the server starts, so it's the same for every reader.
+It needs `using System.Collections.Generic;`, `using System.Drawing;`, `using Kesmai.Server.Engines.Gumps;` and `using Image = Kesmai.Server.Engines.Gumps.Image;`. The page is built once, when the server starts, so it's the same for every reader. In a book its text is drawn black like the rest; text that wraps is drawn at the book's paragraph size, and other text, such as a title, keeps the size you give it.
 
 ## Where It Goes
 
