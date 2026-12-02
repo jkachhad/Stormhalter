@@ -261,6 +261,28 @@ public class BookGump : Gump
 		if (rightPage is not null)
 			rightPanel.Children.Add(rightPage);
 
+		/* Book text is dark on the page, as a scroll's is, and paragraphs are nearly twice a scroll's size because the
+		 * book is drawn at twice the size of its art. 20 still fits the longest page, the introduction's 147 words.
+		 * Other text, such as a title on a page laid out by hand, keeps its size. */
+		foreach (var shown in new[] { leftPage, rightPage })
+		{
+			if (shown is null)
+				continue;
+
+			foreach (var control in shown.Children)
+			{
+				if (control is not TextBlock text)
+					continue;
+
+				text.Stroke = default;
+				text.Foreground = Color.Black;
+				text.FontStyle = MSDFStyle.Regular;
+
+				if (text.WrapText)
+					text.FontSize = 20;
+			}
+		}
+
 		/* The buttons sit over the pages, at the bottom corners of the book and in its top right corner. The book
 		 * is drawn at twice the size of its art, so they are too. */
 		if (_currentPage > 0)
