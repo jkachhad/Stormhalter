@@ -27,7 +27,7 @@ Each entry can be collected once. Players can't remove entries.
 
 ## Adding a book or scroll to the library
 
-A book or scroll is a class that derives from `PublishedBook` or `PublishedScroll`, in [Stormhalter-Library](https://github.com/jkachhad/Stormhalter-Library) or in a segment. Give it a fixed id that starts with the repository or segment that adds it, and its pages:
+A book or scroll is a class that derives from `PublishedBook` or `PublishedScroll`, in the library module (`Source/Modules/Stormhalter.Library` in this repository) or in a segment. Give it a fixed id that starts with the repository or segment that adds it, and its pages:
 
 ```csharp
 public class KeshmaHistory : PublishedBook
@@ -39,11 +39,50 @@ public class KeshmaHistory : PublishedBook
 		Author = "Unknown";
 		Description = "A short history of the town.";
 		Quality = ItemQuality.Uncommon;
+		Group = "Keshma";
+		Order = 6;
 	}
 }
 ```
 
-`Title` and `ItemId` (the sprite of the book in hand) are what players see first; set them, or the server warns at startup. The books and scrolls that come with the game take these details from the game's `Library.xml` instead, which also puts them first in the library.
+`Title` and `ItemId` (the sprite of the book in hand) are what players see first; set them, or the server warns at startup. The books in the library module set them the same way, for example `Source/Modules/Stormhalter.Library/Books/Mechanics/Strength.cs`, with ids that start with `stormhalter.`.
+
+`Group` is the heading the library lists the book under, and `Order` places it: lower numbers first, and books with the same order by id. The library module gives the books of a kind the same order, so a new book only needs its kind's two lines:
+
+| Group | Order | Books |
+| --- | --- | --- |
+| `Basics` | 0 | The introduction, `StormhalterIntroduction.cs` |
+| `Basics` | 1 | The attribute scrolls, `Books/Mechanics` |
+| `Kesmai` | 2 | Zod the Mighty's histories, `Books/Kesmai/History` |
+| `Kesmai` | 3 | Adventurers' accounts of the bosses, `Books/Kesmai/Bosses` |
+| `Kesmai` | 4 | The field notes on monsters, `Books/Kesmai/FieldNotes` |
+| `Kesmai` | 5 | Poems about the town and its dungeon, `Books/Kesmai/Poems` |
+| `Oakvael` | 6 | The scrolls that lead there, the files directly in `Books/Oakvael` |
+| `Oakvael` | 7 | Zod the Mighty's histories, `Books/Oakvael/History` |
+| `Oakvael` | 8 | Adventurers' accounts of the bosses, `Books/Oakvael/Bosses` |
+| `Oakvael` | 9 | The field notes on monsters, `Books/Oakvael/FieldNotes` |
+| `Oakvael` | 10 | Poems, `Books/Oakvael/Poems` |
+| `Leng` | 11 | The scrolls that lead there, the files directly in `Books/Leng` |
+| `Leng` | 12 | Zod the Mighty's histories, `Books/Leng/History` |
+| `Leng` | 13 | Adventurers' accounts of the bosses, `Books/Leng/Bosses` |
+| `Leng` | 14 | The field notes on monsters, `Books/Leng/FieldNotes` |
+| `Leng` | 15 | Poems, `Books/Leng/Poems` |
+| `Axe Glacier` | 16 | The scrolls that lead there, the files directly in `Books/AxeGlacier` |
+| `Axe Glacier` | 17 | Zod the Mighty's histories, `Books/AxeGlacier/History` |
+| `Axe Glacier` | 18 | Adventurers' accounts of the bosses, `Books/AxeGlacier/Bosses` |
+| `Axe Glacier` | 19 | The field notes on monsters, `Books/AxeGlacier/FieldNotes` |
+| `Axe Glacier` | 20 | Poems, `Books/AxeGlacier/Poems` |
+| `Underkingdom` | 21 | The scrolls that lead there, the files directly in `Books/Underkingdom` |
+| `Underkingdom` | 22 | Zod the Mighty's histories, `Books/Underkingdom/History` |
+| `Underkingdom` | 23 | Adventurers' accounts of the bosses, `Books/Underkingdom/Bosses` |
+| `Underkingdom` | 24 | The field notes on monsters, `Books/Underkingdom/FieldNotes` |
+| `Underkingdom` | 25 | Poems, `Books/Underkingdom/Poems` |
+
+The groups follow the order players reach the lands, starting with Kesmai, where they begin.
+
+A book without a group is listed last, under "Other". Headings only show while the library is in its own order; sorting it by name, quality or newest lists the books without them.
+
+The library module isn't built into the game server. Like a segment, servers download it from `master` and compile it when they start, each night, so a book merged into `master` reaches players at the next restart, without a server release. It's compiled with C# 14, as segments are, and an error in it stops the server from starting, so build `Stormhalter.Library.csproj` before you merge.
 
 Players add a book to their library by reading it: they hold the book and double-click it, and the book is used up. Staff can create one with `add Book ng.keshma-history`. The same `Book` item shows scrolls.
 
@@ -172,6 +211,7 @@ Most collections are a list of entries in an XML file.
 | `itemId` | no | The item sprite used as the entry's icon. |
 | `title`, `description` | no | Shown in the collection window. |
 | `quality` | no | `Poor`, `Common` (the default), `Uncommon`, `Rare`, `Epic`, `Legendary`, `Artifact` or `Mythical`. Colors the title. |
+| `group` | no | A heading to list the entry under, such as `Beasts`. The window puts each group's entries together under its heading, the groups in the order of their first entries, and the entries without a group last, under "Other". A missing entry of a hidden collection is listed under its group too. |
 | `order` | no | Display order, a number. Entries are shown in the order of the file otherwise. |
 
 `<property>` elements add details the window shows under the entry, such as what a figurine is made of. Keys are lowercase words separated by dots (`material`, `figurine.size`). The optional `type` attribute is `string` (the default), `int`, `float`, `bool`, `datetime` or `timespan`.
@@ -260,7 +300,7 @@ public class Trophies : Collection
 }
 ```
 
-Entries built in code are shown by their `Order` (0 unless you set it), then by id.
+Entries built in code are shown by their `Order` (0 unless you set it), then by id. Set `Group` on an entry to list it under a heading, as the `group` attribute does.
 
 `ReflectionCollection<T>` makes one entry for every class of a type the server knows about, in any repository or segment. The library is one, with an entry for every `Publication`, and Keepsakes is another, with one for every `KeepsakeDefinition`. Each class needs a constructor without parameters, and `CreateEntry` must give each one a fixed id.
 
