@@ -186,24 +186,37 @@ public class BookGump : Gump
 	private readonly Publication _publication;
 	private readonly PublicationRecord _record;
 
-	private int _currentPage;
+	private readonly int _currentPage;
 
 	/// <summary>
-	/// Initializes a new instance of the <see cref="BookGump"/> class.
+	/// Gets the page on the left of the open book. The page on the right follows it.
 	/// </summary>
-	public BookGump(PlayerEntity player, Publication publication, PublicationRecord record = default)
+	public int CurrentPage => _currentPage;
+
+	/// <summary>
+	/// Initializes a new instance of the <see cref="BookGump"/> class, open where the reader left it, or at
+	/// <paramref name="page"/>.
+	/// </summary>
+	public BookGump(PlayerEntity player, Publication publication, PublicationRecord record = default, int? page = default)
 	{
 		_player = player;
 		_publication = publication;
 
 		_record = record ?? Library.GetRecord(player, publication);
 
+		var pageCount = _publication.GetPages().Count();
+
+		/* The book opens two pages at a time, so the left page is an even one, and within the book. */
+		var currentPage = Math.Clamp(page ?? (_record is not null ? _record.CurrentPage : 0), 0, Math.Max(pageCount - 1, 0));
+
+		_currentPage = currentPage - (currentPage % 2);
+
 		if (_record is not null)
 		{
-			_currentPage = _record.CurrentPage;
+			_record.CurrentPage = _currentPage;
 
-			// Mark as complete if the player has read the entire book.
-			if (_currentPage >= (_publication.GetPages().Count() - 1))
+			/* The book is read once it's open at its last page. */
+			if (_currentPage + 2 >= pageCount)
 				_record.Complete();
 		}
 
@@ -248,6 +261,55 @@ public class BookGump : Gump
 		if (rightPage is not null)
 			rightPanel.Children.Add(rightPage);
 
+		/* The buttons sit over the pages, at the bottom corners of the book and in its top right corner. The book
+		 * is drawn at twice the size of its art, so they are too. */
+		if (_currentPage > 0)
+		{
+			Children.Add(new Button
+			{
+				Name = "previous",
+				Style = "Cleric-Button-PageLeft",
+
+				X = 100, Y = 930,
+				Width = 54, Height = 72,
+
+				Click = _ => Turn(_currentPage - 2),
+			});
+		}
+
+		if (_currentPage + 2 < pageCount)
+		{
+			Children.Add(new Button
+			{
+				Name = "next",
+				Style = "Cleric-Button-PageRight",
+
+				X = 1250, Y = 930,
+				Width = 54, Height = 72,
+
+				Click = _ => Turn(_currentPage + 2),
+			});
+		}
+
+		Children.Add(new TextureButton
+		{
+			Name = "close",
+			Style = "Client-Scroll-Frame-Close",
+
+			X = 1340, Y = 20,
+			Width = 48, Height = 48,
+
+			Click = _ => _player.CloseGump(this),
+		});
+	}
+
+	/// <summary>
+	/// Opens the book at another two pages, in place of this window.
+	/// </summary>
+	private void Turn(int page)
+	{
+		_player.CloseGump(this);
+		_player.SendGump(new BookGump(_player, _publication, _record, page));
 	}
 }
 
@@ -302,10 +364,13 @@ public class ScrollGump : Gump
 
 		var closeButton = new TextureButton
 		{
+			Name = "close",
 			Style = "Client-Scroll-Frame-Close",
 			
 			HorizontalAlignment = HorizontalAlignment.Right,
 			VerticalAlignment = VerticalAlignment.Top,
+
+			Click = _ => _player.CloseGump(this),
 		};
 
 		titlePanel.Children.Add(titleText);
