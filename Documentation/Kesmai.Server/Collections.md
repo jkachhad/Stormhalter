@@ -2,7 +2,7 @@
 
 A collection is a set of things players can collect. Players see their collections in the Collections window, opened from the Titan bar. It has a tab for each collection along the bottom. A tab lists what's in that collection, with the player's progress, and shows the selected entry beside the list: a large picture, its title, description and details.
 
-Two collections ship with the game. The library holds every book and scroll a player has read, and they can open it again from there. Keepsakes holds the things the people of each land lost, which players find on the creatures that took them. This page shows how to add a book or a keepsake, how to add a collection of your own, in this repository or in a segment, and the items that fill it.
+Two collections ship with the game. The library holds every book and scroll a player has read, and they can open it again from there. Keepsakes holds the things the people of each land lost, which players find on the creatures that took them. This page shows how to add a keepsake, how to add a collection of your own, in this repository or in a segment, and the items that fill it. [Books and Scrolls](Library.md) shows how to add a book or scroll.
 
 ## Where a collection can live
 
@@ -27,64 +27,7 @@ Each entry can be collected once. Players can't remove entries.
 
 ## Adding a book or scroll to the library
 
-A book or scroll is a class that derives from `PublishedBook` or `PublishedScroll`, in the library module (`Source/Modules/Stormhalter.Library` in this repository) or in a segment. Give it a fixed id that starts with the repository or segment that adds it, and its pages:
-
-```csharp
-public class KeshmaHistory : PublishedBook
-{
-	public KeshmaHistory() : base("ng.keshma-history", new Page(new ParagraphPageElement("Long ago, Keshma...")))
-	{
-		Title = "A History of Keshma";
-		ItemId = 411;
-		Author = "Unknown";
-		Description = "A short history of the town.";
-		Quality = ItemQuality.Uncommon;
-		Group = "Keshma";
-		Order = 6;
-	}
-}
-```
-
-`Title` and `ItemId` (the sprite of the book in hand) are what players see first; set them, or the server warns at startup. The books in the library module set them the same way, for example `Source/Modules/Stormhalter.Library/Books/Mechanics/Strength.cs`, with ids that start with `stormhalter.`.
-
-`Group` is the heading the library lists the book under, and `Order` places it: lower numbers first, and books with the same order by id. The library module gives the books of a kind the same order, so a new book only needs its kind's two lines:
-
-| Group | Order | Books |
-| --- | --- | --- |
-| `Basics` | 0 | The introduction, `StormhalterIntroduction.cs` |
-| `Basics` | 1 | The attribute scrolls, `Books/Mechanics` |
-| `Kesmai` | 2 | Zod the Mighty's histories, `Books/Kesmai/History` |
-| `Kesmai` | 3 | Adventurers' accounts of the bosses, `Books/Kesmai/Bosses` |
-| `Kesmai` | 4 | The field notes on monsters, `Books/Kesmai/FieldNotes` |
-| `Kesmai` | 5 | Poems about the town and its dungeon, `Books/Kesmai/Poems` |
-| `Oakvael` | 6 | The scrolls that lead there, the files directly in `Books/Oakvael` |
-| `Oakvael` | 7 | Zod the Mighty's histories, `Books/Oakvael/History` |
-| `Oakvael` | 8 | Adventurers' accounts of the bosses, `Books/Oakvael/Bosses` |
-| `Oakvael` | 9 | The field notes on monsters, `Books/Oakvael/FieldNotes` |
-| `Oakvael` | 10 | Poems, `Books/Oakvael/Poems` |
-| `Leng` | 11 | The scrolls that lead there, the files directly in `Books/Leng` |
-| `Leng` | 12 | Zod the Mighty's histories, `Books/Leng/History` |
-| `Leng` | 13 | Adventurers' accounts of the bosses, `Books/Leng/Bosses` |
-| `Leng` | 14 | The field notes on monsters, `Books/Leng/FieldNotes` |
-| `Leng` | 15 | Poems, `Books/Leng/Poems` |
-| `Axe Glacier` | 16 | The scrolls that lead there, the files directly in `Books/AxeGlacier` |
-| `Axe Glacier` | 17 | Zod the Mighty's histories, `Books/AxeGlacier/History` |
-| `Axe Glacier` | 18 | Adventurers' accounts of the bosses, `Books/AxeGlacier/Bosses` |
-| `Axe Glacier` | 19 | The field notes on monsters, `Books/AxeGlacier/FieldNotes` |
-| `Axe Glacier` | 20 | Poems, `Books/AxeGlacier/Poems` |
-| `Underkingdom` | 21 | The scrolls that lead there, the files directly in `Books/Underkingdom` |
-| `Underkingdom` | 22 | Zod the Mighty's histories, `Books/Underkingdom/History` |
-| `Underkingdom` | 23 | Adventurers' accounts of the bosses, `Books/Underkingdom/Bosses` |
-| `Underkingdom` | 24 | The field notes on monsters, `Books/Underkingdom/FieldNotes` |
-| `Underkingdom` | 25 | Poems, `Books/Underkingdom/Poems` |
-
-The groups follow the order players reach the lands, starting with Kesmai, where they begin.
-
-A book without a group is listed last, under "Other". Headings only show while the library is in its own order; sorting it by name, quality or newest lists the books without them.
-
-The library module isn't built into the game server. Like a segment, servers download it from `master` and compile it when they start, each night, so a book merged into `master` reaches players at the next restart, without a server release. It's compiled with C# 14, as segments are, and an error in it stops the server from starting, so build `Stormhalter.Library.csproj` before you merge.
-
-Players add a book to their library by reading it: they hold the book and double-click it, and the book is used up. Staff can create one with `add Book ng.keshma-history`. The same `Book` item shows scrolls.
+A book or scroll is a class that derives from `PublishedBook` or `PublishedScroll`, in the library module (`Source/Modules/Stormhalter.Library` in this repository) or in a segment. The library has an entry for every one; there's nothing to register. [Books and Scrolls](Library.md) shows how to write one, what can go on its pages, where it goes in the library and how players get it.
 
 ## Adding a keepsake
 
