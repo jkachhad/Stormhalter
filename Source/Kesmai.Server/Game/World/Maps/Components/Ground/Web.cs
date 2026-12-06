@@ -25,6 +25,9 @@ public class Web : Static, IHandlePathing
 
 		public Web Get(Color color, TimeSpan duration, bool allowDispel)
 		{
+			if (duration > TimeSpan.Zero)
+				return new Web(color, duration, allowDispel);
+
 			var hash = CalculateHash(color, duration, allowDispel);
 
 			if (!_cache.TryGetValue(hash, out var component))
