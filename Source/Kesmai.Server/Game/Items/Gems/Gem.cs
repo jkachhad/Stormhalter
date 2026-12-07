@@ -1,6 +1,7 @@
 using System.IO;
 
 using Kesmai.Server.Game;
+using Kesmai.Server.Network;
 
 namespace Kesmai.Server.Items;
 
@@ -19,6 +20,21 @@ public abstract class Gem : ItemEntity, ITreasure
 	public override int Category => 3;
 
 	public override uint BasePrice => _basePrice;
+
+	/// <summary>
+	/// Sends the gem's adjusted value once it is identified. Gem loot can change <see cref="Price"/> from the base
+	/// value, so showing <see cref="BasePrice"/> would make the tooltip disagree with the value used by the game.
+	/// </summary>
+	public override void GetClientProperties(TooltipContext context, ItemPropertySet properties)
+	{
+		base.GetClientProperties(context, properties);
+
+		if (!Identified)
+			return;
+
+		properties.Remove(ItemPropertyId.BasePrice);
+		properties.Set(ItemPropertyId.ActualPrice, ActualPrice);
+	}
 
 	/// <summary>
 	/// Initializes a new instance of the <see cref="Gem"/> class.
