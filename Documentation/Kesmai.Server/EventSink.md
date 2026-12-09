@@ -244,6 +244,11 @@ Think about `EventSink` like this:
 - `LeaveState`: Fired when a client leaves a server state.
 - `CreatureDeath`: Fired when a creature dies.
 - `EntityDeleted`: Fired when a world entity is deleted.
+- `CollectionEntryAdded`: Fired when an entry is added to a collection. [Collections](Collections.md) explains collections.
+- `CollectionEntryRemoved`: Fired when an entry is removed from a collection.
+- `CollectionEntryStateChanged`: Fired when the saved state of a collected entry changes.
+- `RewardAwarded`: Fired after a reward is given to a character and recorded. [Rewards](Rewards.md) explains rewards.
+- `RewardRevoked`: Fired after an award is taken back.
 
 ## Network events
 
@@ -286,6 +291,8 @@ Common examples:
 - `OrderEventArgs`: Gives access to who issued an order, the text of the order, and whether it was handled.
 - `PeerConnectEventArgs`: Lets listeners accept or reject an incoming peer connection with a reason.
 - `CharacterCreateEventArgs`: Provides all requested character-creation details and lets code supply the created character.
+- `CollectionEntryEventArgs`: Gives access to the collection, the player, their progress in it and the entry.
+- `RewardAwardedEventArgs`: Gives access to the reward, the character who received it and what the ledger recorded.
 
 ## Practical advice
 
