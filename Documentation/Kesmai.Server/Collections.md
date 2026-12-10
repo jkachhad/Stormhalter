@@ -294,6 +294,8 @@ public static class FigurineRewards
 }
 ```
 
+To give the player a reward for finishing it, such as a title, call `Rewards.TryAward` here instead; [Rewards](Rewards.md#finishing-a-collection) has that example.
+
 Check the collection first: the events fire for every collection, the library included. A handler runs in the middle of adding the entry, so keep it short. If it throws, the server logs the error and carries on: the entry stays added and the other handlers still run, but whatever your handler was doing is lost.
 
 Don't subscribe from a segment's `OnInitialize` or an item's `OnSpawn`: they run more than once, and each run adds the handler again, so it would run twice or more for every entry.
