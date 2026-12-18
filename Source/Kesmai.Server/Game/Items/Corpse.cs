@@ -90,7 +90,7 @@ public class Corpse : ItemEntity
 		var owner = Owner;
 			
 		if (owner is CreatureEntity creature)
-			description = $"the body of {creature.Name.WithArticle()}.";
+			description = $"the body of {(creature.Name.Length > 0 && char.IsUpper(creature.Name, 0) ? creature.Name : creature.Name.WithArticle())}.";
 		else if (owner is PlayerEntity player)
 			description = $"the body of a {player.Profession.Info.Name}.";
 
