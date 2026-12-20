@@ -62,7 +62,7 @@ public class Corpse : ItemEntity
 
 		var owner = Owner;
 
-		if (owner is CreatureEntity creature && !creature.Deleted)
+		if (owner is CreatureEntity creature && !creature.Deleted && !creature.IsAlive)
 			creature.Delete();
 	}
 
@@ -141,6 +141,14 @@ public class Corpse : ItemEntity
 
 		if (!entity.CanPerformAction)
 			return false;
+
+		var owner = Owner;
+
+		if (owner != null && owner.IsAlive)
+		{
+			Delete();
+			return true;
+		}
 			
 		Strip();
 		Move(Location, true);
