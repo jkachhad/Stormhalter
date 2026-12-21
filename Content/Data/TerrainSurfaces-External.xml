@@ -12,6 +12,22 @@
   reflectivity: 0 - 1
   sway:         0 - 1, how much wind sways its top (read from the wind phase on)
   shadow:       false keeps the shadow painted into the sprite as part of it
+
+  A <terrain> for all its layers may hold a <light>: the light the terrain gives off wherever it lies, at night and
+  part way at dawn and sundown (there is none in daylight). Each attribute is optional:
+
+  color:        #RRGGBB, as the art's colors are (white)
+  intensity:    how bright it is at its source (1)
+  radius:       how far it reaches, in world units: a cell is 55 (150)
+  height:       how high above the ground it stands, in world units (20)
+  flicker:      0 - 1, how much of its intensity it loses at most as it flickers (0)
+  x, y:         where it stands, in world units from the top-left corner of the tile's cell (27.5, the middle). A
+                torch on an east-west wall stands in front of the wall's face, below the cell (y="62"); one on a
+                north-south wall, to its right (x="62").
+
+  <terrain id="931" emissive="1">
+    <light color="#FFB050" intensity="2" radius="220" height="33" flicker="0.25" x="23" y="62" />
+  </terrain>
 -->
 <surfaces>
 
@@ -43,8 +59,12 @@
   <terrain id="692" surface="upright" /> <!-- cave rubble -->
   <terrain id="695" surface="upright" /> <!-- cave column ruin -->
   <terrain id="696" surface="ground" /> <!-- armored skeleton -->
-  <terrain id="697" emissive="1" /> <!-- Animated Fireplace (H) -->
-  <terrain id="698" emissive="1" /> <!-- Animated Fireplace (V) -->
+  <terrain id="697" emissive="1"> <!-- Animated Fireplace (H) -->
+    <light color="#FF8A3A" intensity="2.2" radius="220" flicker="0.3" height="12" x="26" y="62" />
+  </terrain>
+  <terrain id="698" emissive="1"> <!-- Animated Fireplace (V) -->
+    <light color="#FF8A3A" intensity="2.2" radius="220" flicker="0.3" height="12" x="62" y="26" />
+  </terrain>
   <terrain id="702" surface="upright" /> <!-- Big city stone and wood post -->
   <terrain id="703" surface="upright" /> <!-- Big city stone and wood rubble -->
   <terrain id="706" surface="upright" /> <!-- Big city stone and wood wall ruin cornerpost -->
@@ -54,7 +74,9 @@
   <terrain id="717" surface="upright" /> <!-- Lodge wall Rubble -->
   <terrain id="762" surface="ground" /> <!-- snowdrift (H) -->
   <terrain id="763" surface="ground" /> <!-- snowdrift2 (V) -->
-  <terrain id="766" surface="upright" emissive="1" /> <!-- animated campfire -->
+  <terrain id="766" surface="upright" emissive="1"> <!-- animated campfire -->
+    <light color="#FF9A4A" intensity="3" radius="260" height="30" flicker="0.25" />
+  </terrain>
   <terrain id="783" surface="upright" /> <!-- Dungeon (C) -->
   <terrain id="784" surface="upright" /> <!-- Town (C) -->
   <terrain id="789" surface="upright" /> <!-- B&W Marble Stairs up and north -->
@@ -125,22 +147,42 @@
   <terrain id="924" surface="ground" /> <!-- Flower Stair Down East -->
   <terrain id="925" surface="ground" /> <!-- Flower Stair Down West -->
   <terrain id="926" surface="ground" /> <!-- Flower Stair Down North -->
-  <terrain id="931" emissive="1" /> <!-- Torch Wall Decal (H) -->
-  <terrain id="932" emissive="1" /> <!-- Torch Wall Decal (V) -->
+  <terrain id="931" emissive="1"> <!-- Torch Wall Decal (H) -->
+    <light color="#FFB050" intensity="1.3" radius="160" height="33" flicker="0.25" x="23" y="62" />
+  </terrain>
+  <terrain id="932" emissive="1"> <!-- Torch Wall Decal (V) -->
+    <light color="#FFB050" intensity="2" radius="220" height="33" flicker="0.25" x="62" y="23" />
+  </terrain>
   <terrain id="946" surface="upright" /> <!-- Big city wood siding post -->
   <terrain id="954" surface="upright" /> <!-- Big city cemetary fence post -->
   <terrain id="955" surface="upright" /> <!-- Big city cemetary fence post w gargoyle -->
   <terrain id="959" surface="south" /> <!-- log cabin wall ends H -->
   <terrain id="968" surface="upright" /> <!-- Dry Well -->
   <terrain id="971" surface="upright" /> <!-- Tunnel Entrance -->
-  <terrain id="975" surface="upright" emissive="1" /> <!-- Floor Brazier (H) -->
-  <terrain id="976" emissive="1" /> <!-- Wall Brazier (H) -->
-  <terrain id="977" emissive="1" /> <!-- Wall Brazier (V) -->
-  <terrain id="978" emissive="1" /> <!-- Wall Brazier - green fire (H) -->
-  <terrain id="979" emissive="1" /> <!-- Wall Brazier - green fire (V) -->
-  <terrain id="980" emissive="1" /> <!-- Wall Brazier - blue fire (H) -->
-  <terrain id="981" emissive="1" /> <!-- Wall Brazier - blue fire (V) -->
-  <terrain id="982" surface="upright" emissive="1" /> <!-- Candelabra -->
+  <terrain id="975" surface="upright" emissive="1"> <!-- Floor Brazier (H) -->
+    <light color="#FF7A30" intensity="2.6" radius="240" height="28" flicker="0.25" />
+  </terrain>
+  <terrain id="976" emissive="1"> <!-- Wall Brazier (H) -->
+    <light color="#FFB040" intensity="1.8" radius="200" height="20" flicker="0.25" x="25" y="63" />
+  </terrain>
+  <terrain id="977" emissive="1"> <!-- Wall Brazier (V) -->
+    <light color="#FFB040" intensity="1.8" radius="200" height="20" flicker="0.25" x="63" y="27" />
+  </terrain>
+  <terrain id="978" emissive="1"> <!-- Wall Brazier - green fire (H) -->
+    <light color="#4CFF58" intensity="1.2" radius="180" height="20" flicker="0.25" x="25" y="63" />
+  </terrain>
+  <terrain id="979" emissive="1"> <!-- Wall Brazier - green fire (V) -->
+    <light color="#4CFF58" intensity="1.2" radius="180" height="20" flicker="0.25" x="63" y="27" />
+  </terrain>
+  <terrain id="980" emissive="1"> <!-- Wall Brazier - blue fire (H) -->
+    <light color="#40B8FF" intensity="1.2" radius="180" height="20" flicker="0.25" x="25" y="63" />
+  </terrain>
+  <terrain id="981" emissive="1"> <!-- Wall Brazier - blue fire (V) -->
+    <light color="#40B8FF" intensity="1.2" radius="180" height="20" flicker="0.25" x="63" y="27" />
+  </terrain>
+  <terrain id="982" surface="upright" emissive="1"> <!-- Candelabra -->
+    <light color="#FFD890" intensity="1.6" radius="180" flicker="0.12" height="22" x="11" y="10" />
+  </terrain>
   <terrain id="983" surface="ground" /> <!-- Ladder Down South -->
   <terrain id="984" surface="ground" /> <!-- Ladder Down East -->
   <terrain id="985" surface="ground" /> <!-- Ladder Down West -->
@@ -167,17 +209,37 @@
   <terrain id="1022" surface="upright" /> <!-- Egyptian Rubble -->
   <terrain id="1023" surface="upright" /> <!-- Pagoda Rubble -->
   <terrain id="1024" surface="upright" sway="0.5" /> <!-- Thicket Rubbish -->
-  <terrain id="1025" surface="upright" emissive="1" /> <!-- Candelabra - no shade -->
+  <terrain id="1025" surface="upright" emissive="1"> <!-- Candelabra - no shade -->
+    <light color="#FFD890" intensity="1.6" radius="180" flicker="0.12" height="21" x="24" y="23" />
+  </terrain>
   <terrain id="1026" surface="upright" /> <!-- Blank Spiral Staircase -->
-  <terrain id="1029" emissive="1" /> <!-- Torch Wall Decal (H) -->
-  <terrain id="1030" emissive="1" /> <!-- Torch Wall Decal (V) -->
-  <terrain id="1031" emissive="1" /> <!-- Wall Brazier - blue fire no shadow (H) -->
-  <terrain id="1032" emissive="1" /> <!-- Wall Brazier - blue fire no shadow (V) -->
-  <terrain id="1033" emissive="1" /> <!-- Wall Brazier - green fire no shadow (H) -->
-  <terrain id="1034" emissive="1" /> <!-- Wall Brazier - green fire no shadow (V) -->
-  <terrain id="1035" emissive="1" /> <!-- Wall Brazier - no shadow (H) -->
-  <terrain id="1036" emissive="1" /> <!-- Wall Brazier - no shadow (V) -->
-  <terrain id="1037" surface="upright" emissive="1" /> <!-- Floor Brazier no shadow -->
+  <terrain id="1029" emissive="1"> <!-- Torch Wall Decal (H) -->
+    <light color="#FFB050" intensity="2" radius="220" height="33" flicker="0.25" x="23" y="62" />
+  </terrain>
+  <terrain id="1030" emissive="1"> <!-- Torch Wall Decal (V) -->
+    <light color="#FFB050" intensity="2" radius="220" height="33" flicker="0.25" x="62" y="23" />
+  </terrain>
+  <terrain id="1031" emissive="1"> <!-- Wall Brazier - blue fire no shadow (H) -->
+    <light color="#40B8FF" intensity="1.2" radius="180" height="20" flicker="0.25" x="25" y="63" />
+  </terrain>
+  <terrain id="1032" emissive="1"> <!-- Wall Brazier - blue fire no shadow (V) -->
+    <light color="#40B8FF" intensity="1.2" radius="180" height="20" flicker="0.25" x="63" y="27" />
+  </terrain>
+  <terrain id="1033" emissive="1"> <!-- Wall Brazier - green fire no shadow (H) -->
+    <light color="#4CFF58" intensity="1.2" radius="180" height="20" flicker="0.25" x="25" y="63" />
+  </terrain>
+  <terrain id="1034" emissive="1"> <!-- Wall Brazier - green fire no shadow (V) -->
+    <light color="#4CFF58" intensity="1.2" radius="180" height="20" flicker="0.25" x="63" y="27" />
+  </terrain>
+  <terrain id="1035" emissive="1"> <!-- Wall Brazier - no shadow (H) -->
+    <light color="#FFB040" intensity="1.8" radius="200" height="20" flicker="0.25" x="25" y="63" />
+  </terrain>
+  <terrain id="1036" emissive="1"> <!-- Wall Brazier - no shadow (V) -->
+    <light color="#FFB040" intensity="1.8" radius="200" height="20" flicker="0.25" x="63" y="27" />
+  </terrain>
+  <terrain id="1037" surface="upright" emissive="1"> <!-- Floor Brazier no shadow -->
+    <light color="#FF7A30" intensity="2.6" radius="240" height="28" flicker="0.25" />
+  </terrain>
   <terrain id="1038" surface="ground" /> <!-- Darkened Sidewall (V) Decal -->
   <terrain id="1039" surface="ground" /> <!-- Darkened Sidewall (H) Decal -->
   <terrain id="1042" surface="south" /> <!-- 4 panel door ruin (H) -->
@@ -301,7 +363,9 @@
   <terrain id="1329" surface="upright" /> <!-- double-desaturated green dragon statue -->
   <terrain id="1330" surface="upright" /> <!-- Animated Portal -->
   <terrain id="1332" surface="ground" /> <!-- Electrified Hex trap -->
-  <terrain id="1333" emissive="1" /> <!-- Animated fire trap -->
+  <terrain id="1333" emissive="1"> <!-- Animated fire trap -->
+    <light color="#FFA040" intensity="1.8" radius="170" height="16" flicker="0.4" />
+  </terrain>
   <terrain id="1335" surface="south" /> <!-- Horizontal Wall blade trap -->
   <terrain id="1336" surface="east" /> <!-- Vertical Wall blade trap -->
   <terrain id="1337" surface="ground" /> <!-- Floor Spike trap -->
