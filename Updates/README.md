@@ -6,6 +6,10 @@ release stay hidden until the restart that releases it.
 
 Each segment keeps its own notes in its own repository's `Updates/` folder, with a section per segment.
 
+The notes are for players. Put in only what players will notice in the game: something they see, do or get
+differently. Leave out everything else, however much work it was: tests, tools, documentation, how the servers run,
+groundwork for later features, fixes for problems no player ran into, staff commands and changes for segment authors.
+
 ## A patch
 
 Name the file after the patch's full version, for example `Updates/0.119.2.0.md`, and write it in the pull request
@@ -16,18 +20,21 @@ that raises the version:
 version: 0.119.2.0
 date: 2026-11-20
 ---
+Tidier item tooltips, and class rings that work as soon as you absorb a ring.
+
 ## Client
 - The item tooltip settings on the `UI` tab are now together on the `Item Tooltips` line.
   - `Delay` sets how long the mouse rests on an item before its tooltip opens.
 
 ## Server
-- Fixed an issue where absorbing a Dexterity Ring into a class ring didn't raise your Dexterity until you put the class ring on again.
-
-## Collaborators
-- `EntityStat.Dodge` gives dodge from items and statuses. Read `Documentation/Kesmai.Server/StatModifiers.md`.
+- Absorbing a Dexterity Ring into a class ring now raises your Dexterity straight away, without putting the class ring on again.
 ```
 
 `date` is the day the patch goes live, at the 22:00 Pacific restart.
+
+The line under the front matter is the summary: the patch in one sentence, the way you'd tell another player. The
+page shows it at the top of the patch, and the announcement in Discord uses it. Keep it to one line, under 200
+characters.
 
 The page labels each patch from its version; you never write a label:
 
@@ -35,7 +42,7 @@ The page labels each patch from its version; you never write a label:
 | --- | --- |
 | Ends in .0 (`0.119.2.0`) | **Release**: everyone updates |
 | A revision with a `Client` or `WorldForge` section | **Optional**: a client revision you can skip |
-| A revision with a `Server`, `Staff` or `Collaborators` section | **Hotfix**: a server revision, nothing to download |
+| A revision with a `Server` section | **Hotfix**: a server revision, nothing to download |
 
 ## Content between patches
 
@@ -50,9 +57,10 @@ One `## <section>` for each part that changed, in this order, leaving out the re
 2. `Content`: art, sounds and other game content.
 3. `WorldForge`: the map editor, which ships with the Windows client.
 4. `Server`: gameplay (menus, NPCs, pets, spells, items, quests) and its fixes.
-5. `Staff`: commands only game masters use.
-6. `Collaborators`: changes segment authors have to act on, with the type names and the document to read. This is the
-   only section that names code.
+
+The page shows `Client`, `Content` and `Server` as one list of changes, in that order, so players don't need to know
+which part a change came with. Put each change in the section of the part that ships it, and start each section with
+what players will notice most. Older notes also have `Staff` and `Collaborators` sections; new notes leave them out.
 
 ## Screenshots
 
@@ -79,9 +87,14 @@ write it on its own line under the change, indented two spaces:
 
 ## Writing the notes
 
+Write the way a player would tell another player, not the way a pull request describes the code.
+
 - One change per `- ` bullet, on one line. Put details under it, indented two spaces, at most three levels deep.
-- Say what players see or do differently, and name things the way the game shows them.
+- Say what's different now, in plain words. Most fixes read best as "… no longer …" or "… now …": "Searching your
+  old corpse after you've been resurrected no longer drops all your gear on the ground." Leave the cause to the pull
+  request.
+- Name things the way the game shows them: spells, items, menus and NPCs as the game spells them.
 - Put commands, menu entries, keys and typed text in backticks, for example `` `Sell ▸` ``. Write an example as
   `(i.e …)`.
-- Start a fix with "Fixed an issue where …".
+- Thank the player who reported a problem or asked for a change, by the name in the report: "(Thanks Brick!)".
 - Keep it short. A bullet that needs more than two details is usually two changes.
