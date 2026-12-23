@@ -1,0 +1,360 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  How each terrain of Terrain-External.xml takes part in the world renderer's lighting: the exceptions to the
+  defaults per layer order, which the client's own surfaces file gives (ground for orders 0 and 3, upright for 1 and
+  2, east for 4 and 6, south for 5 and 7). The client loads this file after its own, so an entry here also replaces
+  one there.
+
+  surface:      ground (lies on the floor), upright (stands, facing the camera), south (an east-west wall) or east
+                (a north-south wall)
+  normals:      a normal map in the content, the size of the layer's sprite
+  emissive:     0 - 1, how much its fire-colored texels glow
+  reflectivity: 0 - 1
+  sway:         0 - 1, how much wind sways its top (read from the wind phase on)
+  shadow:       false keeps the shadow painted into the sprite as part of it
+-->
+<surfaces>
+
+  <terrain id="622" reflectivity="0.6" /> <!-- Water-Wave-Horizontal -->
+  <terrain id="623" reflectivity="0.6" /> <!-- Water-Wave-Vertical -->
+  <terrain id="634" surface="ground" /> <!-- Sewer Drain Floor (H) -->
+  <terrain id="635" surface="ground" /> <!-- Sewer Drain Floor (V) -->
+  <terrain id="639" surface="east" /> <!-- Sewer Wall Ruins (V) -->
+  <terrain id="640" surface="upright" /> <!-- BrokenPortalPillar -->
+  <terrain id="641" surface="upright" /> <!-- BrokenStalagmite -->
+  <terrain id="642" surface="upright" /> <!-- BrokenPortalPillar-2 -->
+  <terrain id="643" surface="upright" /> <!-- BrokenStalagmite-2 -->
+  <terrain id="655" surface="ground" /> <!-- Vase (Shadow) -->
+  <terrain id="659" surface="ground" /> <!-- snowdrift edge v -->
+  <terrain id="660" surface="ground" /> <!-- snowdrift edge h -->
+  <terrain id="665" surface="ground" /> <!-- crushed skellie -->
+  <terrain id="668" surface="ground" /> <!-- skeleton 1 -->
+  <terrain id="669" surface="ground" /> <!-- skeleton 2 -->
+  <terrain id="673" surface="upright" /> <!-- light stone column -->
+  <terrain id="674" surface="upright" /> <!-- light stone rubble -->
+  <terrain id="677" surface="upright" /> <!-- light stone column ruin -->
+  <terrain id="678" surface="ground" /> <!-- skeleton 3 -->
+  <terrain id="682" surface="upright" /> <!-- rock column -->
+  <terrain id="683" surface="upright" /> <!-- rock rubble -->
+  <terrain id="686" surface="upright" /> <!-- rock column ruin -->
+  <terrain id="687" surface="ground" /> <!-- skeleton 4 -->
+  <terrain id="689" surface="ground" /> <!-- cave floor -->
+  <terrain id="691" surface="upright" /> <!-- cave column -->
+  <terrain id="692" surface="upright" /> <!-- cave rubble -->
+  <terrain id="695" surface="upright" /> <!-- cave column ruin -->
+  <terrain id="696" surface="ground" /> <!-- armored skeleton -->
+  <terrain id="697" emissive="1" /> <!-- Animated Fireplace (H) -->
+  <terrain id="698" emissive="1" /> <!-- Animated Fireplace (V) -->
+  <terrain id="702" surface="upright" /> <!-- Big city stone and wood post -->
+  <terrain id="703" surface="upright" /> <!-- Big city stone and wood rubble -->
+  <terrain id="706" surface="upright" /> <!-- Big city stone and wood wall ruin cornerpost -->
+  <terrain id="708" surface="upright" /> <!-- panel corner post -->
+  <terrain id="711" surface="upright" /> <!-- Panel wall Rubble -->
+  <terrain id="714" surface="upright" /> <!-- Lodge Corner post -->
+  <terrain id="717" surface="upright" /> <!-- Lodge wall Rubble -->
+  <terrain id="762" surface="ground" /> <!-- snowdrift (H) -->
+  <terrain id="763" surface="ground" /> <!-- snowdrift2 (V) -->
+  <terrain id="766" surface="upright" emissive="1" /> <!-- animated campfire -->
+  <terrain id="783" surface="upright" /> <!-- Dungeon (C) -->
+  <terrain id="784" surface="upright" /> <!-- Town (C) -->
+  <terrain id="789" surface="upright" /> <!-- B&W Marble Stairs up and north -->
+  <terrain id="790" surface="upright" /> <!-- B&W Marble Stairs up and west -->
+  <terrain id="791" surface="upright" /> <!-- B&W Marble Stairs up and east -->
+  <terrain id="792" surface="upright" /> <!-- B&W Marble Stairs up and south -->
+  <terrain id="797" surface="upright" /> <!-- Blue Marble Stairs up and north -->
+  <terrain id="798" surface="upright" /> <!-- Blue Marble Stairs up and west -->
+  <terrain id="799" surface="upright" /> <!-- Blue Marble Stairs up and east -->
+  <terrain id="800" surface="upright" /> <!-- Blue Marble Stairs up and south -->
+  <terrain id="805" surface="upright" /> <!-- Rough Wood Stairs up and north -->
+  <terrain id="806" surface="upright" /> <!-- Rough Wood Stairs up and west -->
+  <terrain id="807" surface="upright" /> <!-- Rough Wood Stairs up and east -->
+  <terrain id="808" surface="upright" /> <!-- Rough Wood Stairs up and south -->
+  <terrain id="813" surface="upright" /> <!-- Fine Wood Stairs up and north -->
+  <terrain id="814" surface="upright" /> <!-- Fine Wood Stairs up and west -->
+  <terrain id="815" surface="upright" /> <!-- Fine Wood Stairs up and east -->
+  <terrain id="816" surface="upright" /> <!-- Fine Wood Stairs up and south -->
+  <terrain id="817" surface="ground" /> <!-- Fine Stairs Carpet down and south -->
+  <terrain id="818" surface="ground" /> <!-- Fine Stairs Carpet down and east -->
+  <terrain id="819" surface="ground" /> <!-- Fine Stairs Carpet down and west -->
+  <terrain id="820" surface="ground" /> <!-- Fine Stairs Carpet down and north -->
+  <terrain id="829" surface="upright" /> <!-- Rickety Wood Stairs up and north -->
+  <terrain id="830" surface="upright" /> <!-- Rickety Wood Stairs up and west -->
+  <terrain id="831" surface="upright" /> <!-- Rickety Wood Stairs up and east -->
+  <terrain id="832" surface="upright" /> <!-- Rickety Wood Stairs up and south -->
+  <terrain id="837" surface="upright" /> <!-- Decrepit Wood Stairs up and north -->
+  <terrain id="838" surface="upright" /> <!-- Decrepit Wood Stairs up and west -->
+  <terrain id="839" surface="upright" /> <!-- Decrepit Wood Stairs up and east -->
+  <terrain id="840" surface="upright" /> <!-- Decrepit Wood Stairs up and south -->
+  <terrain id="841" surface="ground" /> <!-- Snow & Icey Stairs down and south -->
+  <terrain id="842" surface="ground" /> <!-- Snow & Icey Stairs down and east -->
+  <terrain id="843" surface="ground" /> <!-- Snow & Icey Stairs down and west -->
+  <terrain id="844" surface="ground" /> <!-- Snow & Icey Stairs down and north -->
+  <terrain id="849" surface="ground" /> <!-- Bloodied Stairs down and south -->
+  <terrain id="850" surface="ground" /> <!-- Bloodied Stairs down and east -->
+  <terrain id="851" surface="ground" /> <!-- Bloodied Stairs down and west -->
+  <terrain id="852" surface="ground" /> <!-- Bloodied Stairs down and north -->
+  <terrain id="857" surface="upright" /> <!-- Big city stone Dragonscale pillar -->
+  <terrain id="866" surface="upright" /> <!-- Big city stone small Dragonscale pillar -->
+  <terrain id="871" emissive="1" /> <!-- Big city stone fireplace H -->
+  <terrain id="872" emissive="1" /> <!-- Big city stone fireplace V -->
+  <terrain id="874" surface="ground" /> <!-- Cornfield Burned -->
+  <terrain id="876" surface="ground" /> <!-- Wheatfield Burned -->
+  <terrain id="878" surface="ground" /> <!-- Grapevines Burned -->
+  <terrain id="893" sway="1" /> <!-- Pear tree -->
+  <terrain id="894" sway="1" /> <!-- Peach tree -->
+  <terrain id="895" sway="1" /> <!-- Apple tree -->
+  <terrain id="896" sway="1" /> <!-- Orange tree -->
+  <terrain id="898" sway="1" /> <!-- Brown Fall tree -->
+  <terrain id="899" sway="1" /> <!-- Orange Fall tree -->
+  <terrain id="900" sway="1" /> <!-- Deep Red Fall tree -->
+  <terrain id="901" sway="1" /> <!-- Red Fall tree -->
+  <terrain id="902" sway="1" /> <!-- Yellow Fall tree -->
+  <terrain id="903" sway="0.5" /> <!-- Dormant tree -->
+  <terrain id="904" sway="0.5" /> <!-- Icey Dormant tree -->
+  <terrain id="905" sway="1" /> <!-- Cherry tree -->
+  <terrain id="906" sway="1" /> <!-- Cherry tree blossom -->
+  <terrain id="907" surface="ground" /> <!-- Mossy Stair Down South -->
+  <terrain id="908" surface="ground" /> <!-- Mossy Stair Down East -->
+  <terrain id="909" surface="ground" /> <!-- Mossy Stair Down West -->
+  <terrain id="910" surface="ground" /> <!-- Mossy Stair Down North -->
+  <terrain id="915" surface="ground" /> <!-- Grassy Stair Down South -->
+  <terrain id="916" surface="ground" /> <!-- Grassy Stair Down East -->
+  <terrain id="917" surface="ground" /> <!-- Grassy Stair Down West -->
+  <terrain id="918" surface="ground" /> <!-- Grassy Stair Down North -->
+  <terrain id="923" surface="ground" /> <!-- Flower Stair Down South -->
+  <terrain id="924" surface="ground" /> <!-- Flower Stair Down East -->
+  <terrain id="925" surface="ground" /> <!-- Flower Stair Down West -->
+  <terrain id="926" surface="ground" /> <!-- Flower Stair Down North -->
+  <terrain id="931" emissive="1" /> <!-- Torch Wall Decal (H) -->
+  <terrain id="932" emissive="1" /> <!-- Torch Wall Decal (V) -->
+  <terrain id="946" surface="upright" /> <!-- Big city wood siding post -->
+  <terrain id="954" surface="upright" /> <!-- Big city cemetary fence post -->
+  <terrain id="955" surface="upright" /> <!-- Big city cemetary fence post w gargoyle -->
+  <terrain id="959" surface="south" /> <!-- log cabin wall ends H -->
+  <terrain id="968" surface="upright" /> <!-- Dry Well -->
+  <terrain id="971" surface="upright" /> <!-- Tunnel Entrance -->
+  <terrain id="975" surface="upright" emissive="1" /> <!-- Floor Brazier (H) -->
+  <terrain id="976" emissive="1" /> <!-- Wall Brazier (H) -->
+  <terrain id="977" emissive="1" /> <!-- Wall Brazier (V) -->
+  <terrain id="978" emissive="1" /> <!-- Wall Brazier - green fire (H) -->
+  <terrain id="979" emissive="1" /> <!-- Wall Brazier - green fire (V) -->
+  <terrain id="980" emissive="1" /> <!-- Wall Brazier - blue fire (H) -->
+  <terrain id="981" emissive="1" /> <!-- Wall Brazier - blue fire (V) -->
+  <terrain id="982" surface="upright" emissive="1" /> <!-- Candelabra -->
+  <terrain id="983" surface="ground" /> <!-- Ladder Down South -->
+  <terrain id="984" surface="ground" /> <!-- Ladder Down East -->
+  <terrain id="985" surface="ground" /> <!-- Ladder Down West -->
+  <terrain id="986" surface="ground" /> <!-- Ladder Down North -->
+  <terrain id="987" surface="upright" /> <!-- Ladder Up North -->
+  <terrain id="988" surface="upright" /> <!-- Ladder Up West -->
+  <terrain id="989" surface="upright" /> <!-- Ladder Up East -->
+  <terrain id="990" surface="upright" /> <!-- Ladder Up South -->
+  <terrain id="991" reflectivity="0.6" /> <!-- Ice Labyrinth Wall (H) -->
+  <terrain id="992" reflectivity="0.6" /> <!-- Ice Labyrinth Floor -->
+  <terrain id="993" reflectivity="0.6" /> <!-- Ice Labyrinth Wall (V) -->
+  <terrain id="994" reflectivity="0.6" /> <!-- Ice Labyrinth Wall ruin (H) -->
+  <terrain id="995" surface="upright" reflectivity="0.6" /> <!-- Ice Labyrinth rubble -->
+  <terrain id="996" reflectivity="0.6" /> <!-- Ice Labyrinth Wall ruin (V) -->
+  <terrain id="997" surface="upright" reflectivity="0.6" /> <!-- Ice Labyrinth Wall Corner Pillar -->
+  <terrain id="998" surface="upright" reflectivity="0.6" /> <!-- Ice Labyrinth Corner Pillar ruin -->
+  <terrain id="1012" surface="upright" /> <!-- Lava Tube rubble -->
+  <terrain id="1014" surface="upright" /> <!-- Lava Tube Wall Corner Pillar -->
+  <terrain id="1015" surface="upright" /> <!-- Lava Tube Corner Pillar ruin -->
+  <terrain id="1018" reflectivity="0.6" /> <!-- Animated Wave East -->
+  <terrain id="1019" reflectivity="0.6" /> <!-- Animated Wave South -->
+  <terrain id="1020" surface="upright" /> <!-- Sandstone Rubble -->
+  <terrain id="1021" surface="upright" /> <!-- Blue Marble Rubble -->
+  <terrain id="1022" surface="upright" /> <!-- Egyptian Rubble -->
+  <terrain id="1023" surface="upright" /> <!-- Pagoda Rubble -->
+  <terrain id="1024" surface="upright" sway="0.5" /> <!-- Thicket Rubbish -->
+  <terrain id="1025" surface="upright" emissive="1" /> <!-- Candelabra - no shade -->
+  <terrain id="1026" surface="upright" /> <!-- Blank Spiral Staircase -->
+  <terrain id="1029" emissive="1" /> <!-- Torch Wall Decal (H) -->
+  <terrain id="1030" emissive="1" /> <!-- Torch Wall Decal (V) -->
+  <terrain id="1031" emissive="1" /> <!-- Wall Brazier - blue fire no shadow (H) -->
+  <terrain id="1032" emissive="1" /> <!-- Wall Brazier - blue fire no shadow (V) -->
+  <terrain id="1033" emissive="1" /> <!-- Wall Brazier - green fire no shadow (H) -->
+  <terrain id="1034" emissive="1" /> <!-- Wall Brazier - green fire no shadow (V) -->
+  <terrain id="1035" emissive="1" /> <!-- Wall Brazier - no shadow (H) -->
+  <terrain id="1036" emissive="1" /> <!-- Wall Brazier - no shadow (V) -->
+  <terrain id="1037" surface="upright" emissive="1" /> <!-- Floor Brazier no shadow -->
+  <terrain id="1038" surface="ground" /> <!-- Darkened Sidewall (V) Decal -->
+  <terrain id="1039" surface="ground" /> <!-- Darkened Sidewall (H) Decal -->
+  <terrain id="1042" surface="south" /> <!-- 4 panel door ruin (H) -->
+  <terrain id="1045" surface="east" /> <!-- 4 panel door ruin (v) -->
+  <terrain id="1048" surface="south" /> <!-- blue steel door ruin (h) -->
+  <terrain id="1051" surface="east" /> <!-- blue steel door ruin (v) -->
+  <terrain id="1054" surface="south" /> <!-- peephole door ruin (h) -->
+  <terrain id="1057" surface="east" /> <!-- peephole door ruin (v) -->
+  <terrain id="1060" surface="south" /> <!-- plain door ruin (h) -->
+  <terrain id="1063" surface="east" /> <!-- plain door ruin (v) -->
+  <terrain id="1066" surface="south" /> <!-- steel door ruin (h) -->
+  <terrain id="1069" surface="east" /> <!-- steel door ruin (v) -->
+  <terrain id="1072" surface="south" /> <!-- steel door rusted ruin (h) -->
+  <terrain id="1075" surface="east" /> <!-- steel door rusted ruin (v) -->
+  <terrain id="1078" surface="south" /> <!-- thin slat door ruin (h) -->
+  <terrain id="1081" surface="east" /> <!-- thin slat door ruin (v) -->
+  <terrain id="1084" surface="south" /> <!-- wide slat door ruin (h) -->
+  <terrain id="1087" surface="east" /> <!-- wide slat door ruin (v) -->
+  <terrain id="1094" surface="upright" /> <!-- swamp cave rubble -->
+  <terrain id="1096" surface="upright" /> <!-- swamp cave wall column -->
+  <terrain id="1097" surface="upright" /> <!-- swamp cave wall column ruin -->
+  <terrain id="1100" surface="ground" /> <!-- lilly pads -->
+  <terrain id="1101" sway="0.5" /> <!-- swamp vegetation asstd -->
+  <terrain id="1102" sway="0.5" /> <!-- reeds and cattails -->
+  <terrain id="1103" surface="ground" /> <!-- swamp flower purple -->
+  <terrain id="1104" surface="ground" /> <!-- swamp flower white -->
+  <terrain id="1105" surface="ground" /> <!-- lilly pad cluster -->
+  <terrain id="1106" sway="0.5" /> <!-- cattail cluster -->
+  <terrain id="1107" sway="0.5" /> <!-- tall reeds -->
+  <terrain id="1112" sway="1" /> <!-- swamp cypress tree -->
+  <terrain id="1113" sway="0.5" /> <!-- swamp cypress tree dead -->
+  <terrain id="1124" surface="upright" /> <!-- palace corner post/column -->
+  <terrain id="1128" surface="upright" /> <!-- stone-carved dragon column wrap -->
+  <terrain id="1129" surface="upright" /> <!-- gold-jade dragon column wrap -->
+  <terrain id="1130" surface="upright" /> <!-- gold serpent column wrap -->
+  <terrain id="1131" surface="upright" /> <!-- marble dragon column -->
+  <terrain id="1132" surface="upright" /> <!-- bull head column -->
+  <terrain id="1140" surface="upright" /> <!-- Lion head pillar -->
+  <terrain id="1169" surface="upright" /> <!-- column ruin -->
+  <terrain id="1170" surface="upright" /> <!-- palace rubble -->
+  <terrain id="1171" reflectivity="0.6" /> <!-- stained glass - dragon (v) -->
+  <terrain id="1172" reflectivity="0.6" /> <!-- stained glass - dragon (h) -->
+  <terrain id="1177" reflectivity="0.6" /> <!-- stained glass - priest (v) -->
+  <terrain id="1178" reflectivity="0.6" /> <!-- stained glass - priest (h) -->
+  <terrain id="1179" reflectivity="0.6" /> <!-- stained glass - court (v) -->
+  <terrain id="1180" reflectivity="0.6" /> <!-- stained glass - court (h) -->
+  <terrain id="1191" surface="upright" /> <!-- lectern (h) -->
+  <terrain id="1192" surface="upright" /> <!-- lectern (v) -->
+  <terrain id="1193" surface="upright" /> <!-- Desk (h) -->
+  <terrain id="1194" surface="upright" /> <!-- Desk (v) -->
+  <terrain id="1195" surface="upright" /> <!-- Single bed (v) -->
+  <terrain id="1196" surface="upright" /> <!-- Double bed (v) -->
+  <terrain id="1197" surface="upright" /> <!-- Chair rightface (h) -->
+  <terrain id="1198" surface="upright" /> <!-- Chair southface (v) -->
+  <terrain id="1199" surface="upright" /> <!-- Chair leftface (h) -->
+  <terrain id="1200" surface="upright" /> <!-- Chair northface (v) -->
+  <terrain id="1201" surface="upright" /> <!-- Wardrobe (v) -->
+  <terrain id="1202" surface="upright" /> <!-- Wardrobe (h) -->
+  <terrain id="1203" surface="upright" /> <!-- Nightstand (h) -->
+  <terrain id="1204" surface="upright" /> <!-- Nightstand (v) -->
+  <terrain id="1205" surface="upright" /> <!-- Single bed (h) -->
+  <terrain id="1206" surface="upright" /> <!-- Double bed (h) -->
+  <terrain id="1207" surface="upright" /> <!-- bunk bed (v) -->
+  <terrain id="1208" surface="upright" /> <!-- bunk bed (h) -->
+  <terrain id="1209" surface="upright" /> <!-- big chest(h) -->
+  <terrain id="1210" surface="upright" /> <!-- big chest(v) -->
+  <terrain id="1211" surface="upright" /> <!-- wash basin, Chamber pot and candle for Nightstand (h) -->
+  <terrain id="1212" surface="upright" /> <!-- candle for Nightstand (v) -->
+  <terrain id="1214" surface="ground" /> <!-- Mine floor texture -->
+  <terrain id="1215" surface="east" /> <!-- Mine wall (v) -->
+  <terrain id="1217" surface="upright" /> <!-- Mine rubble -->
+  <terrain id="1219" surface="upright" /> <!-- Mine post -->
+  <terrain id="1220" surface="upright" /> <!-- Mine post ruin -->
+  <terrain id="1221" surface="upright" /> <!-- Mine obstruction -->
+  <terrain id="1222" surface="upright" /> <!-- Mine support post -->
+  <terrain id="1223" surface="ground" /> <!-- Mine rocks h -->
+  <terrain id="1229" surface="upright" /> <!-- irregular wall rubble -->
+  <terrain id="1231" surface="upright" /> <!-- irregular wall post -->
+  <terrain id="1232" surface="upright" /> <!-- irregular wall post ruin -->
+  <terrain id="1233" surface="upright" /> <!-- short hedge V -->
+  <terrain id="1234" surface="upright" /> <!-- short hedge H -->
+  <terrain id="1235" surface="upright" /> <!-- log cabin column -->
+  <terrain id="1236" surface="upright" /> <!-- log cabin rubble -->
+  <terrain id="1238" surface="upright" /> <!-- wood siding ruin column -->
+  <terrain id="1239" surface="upright" /> <!-- wood refuse/rubble -->
+  <terrain id="1249" surface="upright" /> <!-- sleeping woman sarcophagus V -->
+  <terrain id="1250" surface="upright" /> <!-- sarcophagus V -->
+  <terrain id="1251" surface="upright" /> <!-- rejuvinated sarcophagus V -->
+  <terrain id="1255" surface="upright" /> <!-- rejuvinated sarcophagus H -->
+  <terrain id="1256" surface="upright" /> <!-- sleeping woman sarcophagus H -->
+  <terrain id="1257" surface="upright" /> <!-- blank sarcophagus H -->
+  <terrain id="1261" surface="upright" /> <!-- purple column -->
+  <terrain id="1262" surface="upright" /> <!-- purple rubble -->
+  <terrain id="1265" surface="upright" /> <!-- purple column ruin -->
+  <terrain id="1271" surface="upright" /> <!-- purple obstruction -->
+  <terrain id="1272" surface="upright" /> <!-- purple pillar -->
+  <terrain id="1273" surface="upright" /> <!-- purple tall pillar -->
+  <terrain id="1274" surface="upright" /> <!-- purple cultist statue -->
+  <terrain id="1275" surface="upright" /> <!-- purple maiden statue -->
+  <terrain id="1280" surface="upright" /> <!-- king statue -->
+  <terrain id="1281" surface="upright" /> <!-- dragon statue -->
+  <terrain id="1285" surface="upright" /> <!-- desaturated blue column -->
+  <terrain id="1286" surface="upright" /> <!-- desaturated blue rubble -->
+  <terrain id="1289" surface="upright" /> <!-- desaturated blue column ruin -->
+  <terrain id="1295" surface="upright" /> <!-- desaturated blue obstruction -->
+  <terrain id="1296" surface="upright" /> <!-- desaturated blue pillar -->
+  <terrain id="1297" surface="upright" /> <!-- desaturated blue tall pillar -->
+  <terrain id="1298" surface="upright" /> <!-- desaturated blue cultist statue -->
+  <terrain id="1299" surface="upright" /> <!-- desaturated blue maiden statue -->
+  <terrain id="1304" surface="upright" /> <!-- desaturated blue king statue -->
+  <terrain id="1305" surface="upright" /> <!-- desaturated blue dragon statue -->
+  <terrain id="1309" surface="upright" /> <!-- double-desaturated green column -->
+  <terrain id="1310" surface="upright" /> <!-- double-desaturated green rubble -->
+  <terrain id="1313" surface="upright" /> <!-- double-desaturated green column ruin -->
+  <terrain id="1319" surface="upright" /> <!-- double-desaturated green obstruction -->
+  <terrain id="1320" surface="upright" /> <!-- double-desaturated green pillar -->
+  <terrain id="1321" surface="upright" /> <!-- double-desaturated green tall pillar -->
+  <terrain id="1322" surface="upright" /> <!-- double-desaturated green cultist statue -->
+  <terrain id="1323" surface="upright" /> <!-- double-desaturated green maiden statue -->
+  <terrain id="1328" surface="upright" /> <!-- double-desaturated green king statue -->
+  <terrain id="1329" surface="upright" /> <!-- double-desaturated green dragon statue -->
+  <terrain id="1330" surface="upright" /> <!-- Animated Portal -->
+  <terrain id="1332" surface="ground" /> <!-- Electrified Hex trap -->
+  <terrain id="1333" emissive="1" /> <!-- Animated fire trap -->
+  <terrain id="1335" surface="south" /> <!-- Horizontal Wall blade trap -->
+  <terrain id="1336" surface="east" /> <!-- Vertical Wall blade trap -->
+  <terrain id="1337" surface="ground" /> <!-- Floor Spike trap -->
+  <terrain id="1338" surface="south" /> <!-- Horizontal arrow Trap -->
+  <terrain id="1339" surface="east" /> <!-- Vertical arrow trap -->
+  <terrain id="1341" surface="ground" /> <!-- Red Brick floor -->
+  <terrain id="1343" surface="upright" /> <!-- Red Brick Post -->
+  <terrain id="1344" surface="upright" /> <!-- Red Brick rubble -->
+  <terrain id="1347" surface="upright" /> <!-- Red Brick post ruin -->
+  <terrain id="1348" reflectivity="0.6" /> <!-- icy caves wall (h) -->
+  <terrain id="1349" reflectivity="0.6" /> <!-- icy caves floor -->
+  <terrain id="1350" reflectivity="0.6" /> <!-- icy caves wall (v) -->
+  <terrain id="1351" surface="upright" reflectivity="0.6" /> <!-- icy caves post -->
+  <terrain id="1352" surface="upright" reflectivity="0.6" /> <!-- icy caves rubble -->
+  <terrain id="1353" reflectivity="0.6" /> <!-- icy caves wall ruin (v) -->
+  <terrain id="1354" reflectivity="0.6" /> <!-- icy caves wall ruin (h) -->
+  <terrain id="1355" surface="upright" reflectivity="0.6" /> <!-- icy caves post ruin -->
+  <terrain id="1356" reflectivity="0.6" /> <!-- glacial wall (h) -->
+  <terrain id="1357" reflectivity="0.6" /> <!-- glacial floor -->
+  <terrain id="1358" reflectivity="0.6" /> <!-- glacial wall (v) -->
+  <terrain id="1359" reflectivity="0.6" /> <!-- glacial wall ruin (h) -->
+  <terrain id="1360" surface="upright" reflectivity="0.6" /> <!-- glacial rubble -->
+  <terrain id="1361" reflectivity="0.6" /> <!-- glacial wall ruin (v) -->
+  <terrain id="1362" surface="upright" reflectivity="0.6" /> <!-- glacial post -->
+  <terrain id="1363" surface="upright" reflectivity="0.6" /> <!-- glacial post ruin -->
+  <terrain id="1367" surface="upright" /> <!-- nidavellir post -->
+  <terrain id="1368" surface="upright" /> <!-- nidavellir rubble -->
+  <terrain id="1371" surface="upright" /> <!-- nidavellir post ruin -->
+  <terrain id="1384" surface="south" /> <!-- thin chamber door ruin (h) -->
+  <terrain id="1387" surface="east" /> <!-- thin chamber door ruin (v) -->
+  <terrain id="1409" reflectivity="0.6" /> <!-- icy rock floor -->
+  <terrain id="1410" reflectivity="0.6" /> <!-- icy snow floor -->
+  <terrain id="1412" surface="upright" /> <!-- 004-05 -->
+  <terrain id="1501" surface="upright" sway="0.5" /> <!-- plant (terrain001) -->
+  <terrain id="1502" surface="upright" sway="0.5" /> <!-- plant (terrain001) -->
+  <terrain id="1503" surface="upright" sway="0.5" /> <!-- plant (terrain001) -->
+  <terrain id="1504" surface="upright" sway="0.5" /> <!-- plant (terrain001) -->
+  <terrain id="1505" surface="upright" sway="0.5" /> <!-- plant (terrain001) -->
+  <terrain id="1506" surface="upright" sway="0.5" /> <!-- plant (terrain001) -->
+  <terrain id="1573" reflectivity="0.6" /> <!-- terrain001 -->
+  <terrain id="1580" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1581" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1582" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1583" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1584" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1585" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1586" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1587" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1588" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1589" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1590" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1591" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1592" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1593" sway="1" /> <!-- tree (terrain001) -->
+  <terrain id="1594" sway="1" /> <!-- tree (terrain001) -->
+</surfaces>
