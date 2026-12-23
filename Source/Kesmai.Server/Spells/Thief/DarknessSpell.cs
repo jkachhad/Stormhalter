@@ -122,6 +122,9 @@ public class DarknessSpell : DelayedSpell, IWorldSpell
 
 						if (segmentTile.GetComponent<Darkness>() is Darkness darkness)
 							segmentTile.Remove(darkness);
+
+						/* Darkness puts out a Light spell's light, as Light dispels Darkness. */
+						SpellLight.PutOut(segmentTile);
 							
 						segmentTile.Add(Darkness.Construct(Color.White, dispelDelay));
 					}

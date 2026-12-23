@@ -71,6 +71,14 @@ public class InstantLightSpell : InstantSpell, IWorldSpell
 						castLight(castTile, true, false);
 				}
 			}
+
+			/* The spell leaves a light where it's cast, over the tiles around it too unless an item casts it. */
+			if (targetTile != null && AllowCastAt(targetTile))
+			{
+				var duration = _caster.Facet.TimeSpan.FromSeconds(3.0 * (10 + _skillLevel));
+
+				SpellLight.Shine(targetTile, _item == null, duration);
+			}
 		}
 		else
 		{
