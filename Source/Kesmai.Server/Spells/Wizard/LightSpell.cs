@@ -83,6 +83,14 @@ public class LightSpell : DelayedSpell, IWorldSpell
 				{
 					castLight(targetTile, true, true);
 				}
+
+				/* The spell leaves a light where it's cast, for as long as a Darkness spell of the same power lasts. */
+				var duration = 3.0 * (10 + _skillLevel);
+
+				if (intensity is 1)
+					duration *= 1.25;
+
+				SpellLight.Shine(targetTile, intensity > 1, _caster.Facet.TimeSpan.FromSeconds(duration));
 					
 				if (_caster is PlayerEntity player && _item == null)
 					player.AwardMagicSkill(this);
