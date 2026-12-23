@@ -120,11 +120,18 @@ public class ComponentPalette : ObservableRecipient
 
 		Task.Run(async () =>
 		{
-			var packageReader = await NuGetResolver.Resolve("Kesmai.Server.Reference");
-			var documentStream = await NuGetResolver.ResolveStream(packageReader, "Components.xml");
-			var document = XDocument.Load(documentStream);
+			try
+			{
+				var packageReader = await NuGetResolver.Resolve("Kesmai.Server.Reference");
+				var documentStream = await NuGetResolver.ResolveStream(packageReader, "Components.xml");
+				var document = XDocument.Load(documentStream);
 
-			await dispatcher.InvokeAsync(() => Load("EDITOR", document));
+				await dispatcher.InvokeAsync(() => Load("EDITOR", document));
+			}
+			finally
+			{
+				await dispatcher.InvokeAsync(AddLightSource);
+			}
 		});
 
 		// create segment category
@@ -408,6 +415,35 @@ public class ComponentPalette : ObservableRecipient
 					"Custom Components.xml failed to load", System.Windows.MessageBoxButton.OK);
 			}
 		}
+	}
+
+	/// <summary>
+	/// Adds a plain light source to the editor palette when the server's palette has none: the server reference
+	/// packages published before light sources don't.
+	/// </summary>
+	private void AddLightSource()
+	{
+		if (_editorCategory is null || HasLightSource(_editorCategory))
+			return;
+
+		TryGetCategory("Lights", _editorCategory).Components.Add(new LightSource { Name = "Light Source" });
+	}
+
+	private static bool HasLightSource(ComponentsCategory category)
+	{
+		foreach (var component in category.Components)
+		{
+			if (component is LightSource)
+				return true;
+		}
+
+		foreach (var subcategory in category.Subcategories)
+		{
+			if (HasLightSource(subcategory))
+				return true;
+		}
+
+		return false;
 	}
 
 	public ComponentsCategory TryGetCategory(string categoryPath, ComponentsCategory category = null)

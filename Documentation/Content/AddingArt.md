@@ -62,6 +62,8 @@ Paths are relative to `Content` and leave out the extension. Use `\` or `/`; bot
 
 The comments at the top of each data file describe the remaining attributes (terrain actions and draw order, item categories, body palettes, sound categories).
 
+Terrain that glows, such as a fire or a torch, can also give off light in the game: add a `<light>` for it in `Content/Data/TerrainSurfaces-External.xml`, whose top comment explains how. To place a light on one tile of a map instead, see [Lights](Lights.md).
+
 ### Upper and lower case matter
 
 The game looks files up in its content archives, and that lookup is case-sensitive, even on Windows. `Tenser\Terrain\Trees` does not find `tenser/terrain/trees.png`. Copy the path from the file's real name to be safe. Spaces in names work (`Tenser\Terrain\wall brazier`), but names without spaces are easier to type correctly.

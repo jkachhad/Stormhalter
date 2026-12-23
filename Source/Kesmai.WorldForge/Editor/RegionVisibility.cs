@@ -21,6 +21,7 @@ public class RegionVisibility : ObservableRecipient
     private bool _showTeleporters;
     private bool _showSpawns;
     private bool _showComments;
+    private bool _showLights = true;
 
     public bool BreakWalls
     {
@@ -56,6 +57,15 @@ public class RegionVisibility : ObservableRecipient
     {
         get => _showComments;
         set => SetProperty(ref _showComments, value);
+    }
+
+    /// <summary>
+    /// Gets or sets whether light sources are marked on the map. The Light tool marks them either way.
+    /// </summary>
+    public bool ShowLights
+    {
+        get => _showLights;
+        set => SetProperty(ref _showLights, value);
     }
 
     /// <summary>
