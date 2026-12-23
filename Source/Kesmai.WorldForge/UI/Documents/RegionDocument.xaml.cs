@@ -79,6 +79,10 @@ public partial class RegionDocument : UserControl
 			_componentsPanel.Visibility = Visibility.Visible;
 		else
 			_componentsPanel.Visibility = Visibility.Collapsed;
+
+		// the Light tool marks lights even when they're hidden, so redraw when it comes or goes.
+		if (_presenter is not null && _presenter.WorldScreen is not null)
+			_presenter.WorldScreen.InvalidateRender();
 	}
 
 	private void OnCategorySelected(object sender, RoutedPropertyChangedEventArgs<object> args)

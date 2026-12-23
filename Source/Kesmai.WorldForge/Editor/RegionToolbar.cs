@@ -51,6 +51,7 @@ public class RegionToolbar : ObservableRecipient
 			
 			// last, so the existing number-key shortcuts (1-5) keep their tools.
 			new FillTool(),
+			new LightTool(),
 		};
 
 		SelectToolCommand = new RelayCommand<Tool>(SelectTool, (tool) =>

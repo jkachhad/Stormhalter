@@ -65,6 +65,9 @@ public class RegionGraphicsScreen : WorldGraphicsScreen
 	private (int X, int Y)[] _globalTeleporters = [];
 	private (int X, int Y)[] _localTeleporters = [];
 
+	// reused while marking light sources, as the view is redrawn often.
+	private readonly List<LightSource> _lights = new List<LightSource>();
+
 	public override bool DisplayComments => _visibility.ShowComments;
 
 	public RegionGraphicsScreen(IGraphicsService graphicsService, WorldPresentationTarget worldPresentationTarget) : base(graphicsService, worldPresentationTarget)
@@ -1195,5 +1198,41 @@ public class RegionGraphicsScreen : WorldGraphicsScreen
 				}
 			}
 		}
+
+		// last, so the other overlays don't darken them. The Light tool marks lights even when they're hidden.
+		if (_toolbar.SelectedTool is LightTool lightTool)
+			RenderLights(spriteBatch, region, viewRectangle, lightTool.Highlighted);
+		else if (_visibility.ShowLights)
+			RenderLights(spriteBatch, region, viewRectangle, null);
+	}
+
+	/// <summary>
+	/// Marks each light source in view: its reach, where it stands, and a handle at its flame.
+	/// </summary>
+	private void RenderLights(SpriteBatch spriteBatch, SegmentRegion region, Rectangle viewRectangle,
+		LightSource highlighted)
+	{
+		// a light can stand outside its tile, so look a tile beyond the view on every side.
+		for (var vx = viewRectangle.Left - 1; vx <= viewRectangle.Right + 1; vx++)
+		for (var vy = viewRectangle.Top - 1; vy <= viewRectangle.Bottom + 1; vy++)
+		{
+			var segmentTile = region.GetTile(vx, vy);
+
+			if (segmentTile is null)
+				continue;
+
+			_lights.Clear();
+
+			LightMarkers.GetLights(segmentTile.Providers, _lights);
+
+			foreach (var light in _lights)
+			{
+				var (ground, flame) = LightMarkers.GetPoints(this, viewRectangle, vx, vy, light);
+
+				LightMarkers.Draw(spriteBatch, this, ground, flame, light, ReferenceEquals(light, highlighted));
+			}
+		}
+
+		_lights.Clear();
 	}
 }

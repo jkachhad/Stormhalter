@@ -7,7 +7,8 @@ using CommunityToolkit.Mvvm.Messaging;
 namespace Kesmai.WorldForge.Editor;
 
 /// <summary>
-/// Sent after an edit is undone or redone, so views showing the affected tiles can refresh.
+/// Sent after an edit is undone or redone, or made by a tool that changes components in place (such as moving a
+/// light), so views showing the affected tiles can refresh.
 /// </summary>
 public record MapEditApplied(MapEdit Edit);
 
